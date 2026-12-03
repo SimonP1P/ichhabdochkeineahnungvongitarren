@@ -148,7 +148,7 @@
 }
 </style>
 <style>
-/* VOICE  Arbeit: fünf Entwürfe der Website am Handy, ruhig nebeneinander zum Vergleichen und Antippen (S42, E in S43)
+/* VOICE  Arbeit: fünf Entwürfe der Website am Handy, ruhig nebeneinander zum Vergleichen und Antippen (S42, E am 02.12. abends)
    IDEA   Musterbuch: vier Handys in echtem Format, gleiche Fotos und Texte, jeder Entwurf mit eigenem Aufbau
    PICTURE die vier Handys selbst, darin Menü, Gitarrenwand, Gitarre, Warenkorb, Termin, Über uns, Ankauf
    COLOUR Rahmen neutral (warmes Grau, schwarze Handys), Farbe nur in den Entwürfen
@@ -202,10 +202,12 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system
 .nebeneinander .fassung{width:calc(412px*var(--zoom));grid-template-areas:"handy" "titel" "kurz" "merkmale"}
 .nebeneinander .fassung>h2,.nebeneinander .fassung h2:where(:not([data-v=a] *)){margin-top:12px}
 .nebeneinander .kurz{min-height:4.6em}
-body:not(.nebeneinander) .reihe[data-zeige=a] .fassung:not([data-v=a]),body:not(.nebeneinander) .reihe[data-zeige=b] .fassung:not([data-v=b]),body:not(.nebeneinander) .reihe[data-zeige=c] .fassung:not([data-v=c]),body:not(.nebeneinander) .reihe[data-zeige=d] .fassung:not([data-v=d]),body:not(.nebeneinander) .reihe[data-zeige=e] .fassung:not([data-v=e]){display:none}
+body:not(.nebeneinander) .reihe[data-zeige=a] .fassung:not([data-v=a]),body:not(.nebeneinander) .reihe[data-zeige=b] .fassung:not([data-v=b]),body:not(.nebeneinander) .reihe[data-zeige=c] .fassung:not([data-v=c]),body:not(.nebeneinander) .reihe[data-zeige=d] .fassung:not([data-v=d]),body:not(.nebeneinander) .reihe[data-zeige=e] .fassung:not([data-v=e]),body:not(.nebeneinander) .reihe[data-zeige=f] .fassung:not([data-v=f]){display:none}
 @media(min-width:900px){.kopf{grid-template-columns:minmax(0,auto) minmax(0,1fr)}}
 @media(min-width:760px){body:not(.nebeneinander) .fassung{grid-template-columns:auto minmax(0,380px);grid-template-areas:"handy titel" "handy kurz" "handy merkmale" "handy .";grid-template-rows:auto auto auto 1fr;column-gap:44px}body:not(.nebeneinander) .fassung>h2,body:not(.nebeneinander) .fassung h2:where(:not([data-v=a] *)){margin-top:10px}}
-@media(max-width:599px){.rahmen{padding-top:14px}.kopf{margin-bottom:12px}.kopf h1{font-size:22px}.kopf p,.werkzeug{display:none}.umschalter{margin-bottom:12px}.umschalter button{flex:1;padding:8px 4px}.umschalter small{display:none}.fassung{grid-template-areas:"handy" "titel" "kurz" "merkmale"}.fassung>h2,.fassung h2:where(:not([data-v=a] *)){margin-top:8px;font-size:18px}.handy{zoom:1;width:auto;height:calc(100svh - 116px);min-height:500px;margin:0 calc(-1*max(3vw,16px));padding:0;border-radius:0;background:none;box-shadow:none}.innen{border-radius:0}.status{display:none}.ebene{inset:0!important}}
+/* Am Handy statt Überschrift und großer Knöpfe nur eine schmale Zeile: Auswahl des Entwurfs und ein Sprung zu „Am PC“ */
+.auswahl-zeile{display:none}
+@media(max-width:599px){.rahmen{padding-top:0}.kopf,.werkzeug,.umschalter{display:none}.auswahl-zeile{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px}.auswahl-feld{position:relative;display:flex;align-items:center}.auswahl-feld select{-webkit-appearance:none;appearance:none;height:32px;padding:0 32px 0 14px;border:1px solid var(--linie-r);border-radius:999px;background:var(--feld-r);color:var(--ink);font:600 16px/1 system-ui,-apple-system,sans-serif}.auswahl-feld::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}.auswahl-pc{min-height:32px;padding:0 2px;border:0;background:none;color:var(--leise-r);font:500 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer}.fassung{grid-template-areas:"handy" "titel" "kurz" "merkmale"}.fassung>h2,.fassung h2:where(:not([data-v=a] *)){margin-top:8px;font-size:18px}.handy{zoom:1;width:auto;height:calc(100svh - 46px);min-height:500px;margin:0 calc(-1*max(3vw,16px));padding:0;border-radius:0;background:none;box-shadow:none}.innen{border-radius:0}.status{display:none}.ebene{inset:0!important}}
 
 /* ---------- Die Website im Handy ---------- */
 .site{min-height:100%;display:flex;flex-direction:column;background:var(--g);color:var(--tinte);font-family:var(--f-text);font-size:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -600,43 +602,59 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-v=a] .a-blatt-fuss .s-knopf{padding:0 16px}
 @media(prefers-reduced-motion:reduce){[data-v=a] :is(.m-panel,.a-suche,.a-blatt,.a-grund){animation:none!important}[data-v=a] .a-thumbs button{transition:none}}
 
-/* E Katalog 2: alles von A (das Fenster trägt data-v="a"), dazu Simons Feedback (S43). Gilt über data-f="e" und "e-pc".
+/* E Katalog 2: alles von A (das Fenster trägt data-v="a"), dazu Simons Feedback (S42). Gilt über data-k2, also auch für F Katalog 2 Plus.
    Ohne Artikelnummern, Register ohne Preisstriche, Leiste mit Sofa auf jeder Seite, bei einer Gitarre Anspielen und Warenkorb, Termin mit Kästen wie in D */
-[data-f^=e] .a-nr{display:none}
-[data-f^=e] .a-zeile-kopf{justify-content:flex-start}
-[data-f^=e] .a-reg{margin-top:18px;border-top:2px solid var(--tinte)}
-[data-f^=e] .a-reg-preis{margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--tinte)}
-[data-f^=e] .e-preise-kopf{margin-top:34px;font-weight:700;font-size:21px;line-height:1.1;font-stretch:var(--eng)}
-[data-f^=e] .e-preise{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-top:2px solid var(--tinte)}
-[data-f^=e] .e-preise button{display:grid;align-content:start;gap:4px;padding:14px 0 15px;border-bottom:1px solid var(--linie);text-align:left}
-[data-f^=e] .e-preise button:nth-child(even){padding-left:16px;border-left:1px solid var(--linie)}
-[data-f^=e] .e-preise button:active{background:rgba(21,18,15,.04)}
-[data-f^=e] .e-preis-text{font-weight:700;font-size:19px;line-height:1.05;font-stretch:var(--eng);font-variant-numeric:tabular-nums}
-[data-f^=e] .e-preis-zahl{font-size:12.5px;color:var(--leise)}
-[data-f^=e] .s-knopf svg.i{width:20px;height:20px}
-[data-f^=e] .e-aktiv{display:flex;flex-wrap:wrap;gap:8px;padding:14px var(--pad) 0}
-[data-f^=e] .e-aktiv button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 9px 0 12px;background:var(--tinte);color:var(--papier);font-size:13.5px;font-weight:600}
-[data-f^=e] .e-aktiv svg.i{width:15px;height:15px}
-[data-f^=e] .s-leiste .a-leiste-termin{gap:9px}
-[data-f^=e] .s-leiste .a-leiste-termin svg.i{width:22px;height:22px}
+[data-k2] .a-nr{display:none}
+[data-k2] .a-zeile-kopf{justify-content:flex-start}
+[data-k2] .a-reg{margin-top:18px;border-top:2px solid var(--tinte)}
+[data-k2] .a-reg-preis{margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--tinte)}
+[data-k2] .e-preise-kopf{margin-top:34px;font-weight:700;font-size:21px;line-height:1.1;font-stretch:var(--eng)}
+[data-k2] .e-preise{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-top:2px solid var(--tinte)}
+[data-k2] .e-preise button{display:grid;align-content:start;gap:4px;padding:14px 0 15px;border-bottom:1px solid var(--linie);text-align:left}
+[data-k2] .e-preise button:nth-child(even){padding-left:16px;border-left:1px solid var(--linie)}
+[data-k2] .e-preise button:active{background:rgba(21,18,15,.04)}
+[data-k2] .e-preis-text{font-weight:700;font-size:19px;line-height:1.05;font-stretch:var(--eng);font-variant-numeric:tabular-nums}
+[data-k2] .e-preis-zahl{font-size:12.5px;color:var(--leise)}
+[data-k2] .s-knopf svg.i{width:20px;height:20px}
+[data-k2] .e-aktiv{display:flex;flex-wrap:wrap;gap:8px;padding:14px var(--pad) 0}
+[data-k2] .e-aktiv button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 9px 0 12px;background:var(--tinte);color:var(--papier);font-size:13.5px;font-weight:600}
+[data-k2] .e-aktiv svg.i{width:15px;height:15px}
+[data-k2] .s-leiste .a-leiste-termin{gap:9px}
+[data-k2] .s-leiste .a-leiste-termin svg.i{width:22px;height:22px}
 /* Kaufleiste bei einer Gitarre: dieselbe schwarze Leiste, nur zwei Felder */
-[data-f^=e] .e-kaufleiste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;padding:0;background:var(--schwarz);color:var(--papier);border-top:1px solid var(--linie-dunkel)}
-[data-f^=e] .e-kaufleiste button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:0 10px;border-radius:0;font-weight:600;font-size:15px}
-[data-f^=e] .e-kaufleiste svg.i{width:22px;height:22px}
-[data-f^=e] .e-kaufleiste .e-kl-korb{min-height:62px;background:var(--knopf);color:#fff!important}
+[data-k2] .e-kaufleiste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;padding:0;background:var(--schwarz);color:var(--papier);border-top:1px solid var(--linie-dunkel)}
+[data-k2] .e-kaufleiste button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;padding:0 10px;border-radius:0;font-weight:600;font-size:15px}
+[data-k2] .e-kaufleiste svg.i{width:22px;height:22px}
+[data-k2] .e-kaufleiste .e-kl-korb{min-height:62px;background:var(--knopf);color:#fff!important}
 /* Termin: das Formular auf Schwarz, jede Wahl als einzelner Kasten, alle Reihen gleich breit */
-[data-f^=e] .e-form{margin-top:30px;padding:32px var(--pad) 36px}
-[data-f^=e] .e-form .formular{gap:22px;margin-top:22px}
-[data-f^=e] .e-form legend{margin-bottom:8px}
-[data-f^=e] :is(.e-tage,.e-wahl){display:grid;gap:8px}
-[data-f^=e] .e-tage{grid-template-columns:repeat(5,minmax(0,1fr))}
-[data-f^=e] .e-wahl{grid-template-columns:repeat(3,minmax(0,1fr))}
-[data-f^=e] .e-wahl.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
-[data-f^=e] :is(.e-tage,.e-wahl) .chip{display:grid;place-content:center;min-height:48px;padding:0 4px!important;box-shadow:inset 0 0 0 1px var(--feldlinie);text-align:center;font-size:14px!important;line-height:1.15}
-[data-f^=e] .e-tage .chip{gap:4px;min-height:62px}
-[data-f^=e] .e-tage .chip small{font-size:11.5px;font-weight:500;color:inherit;opacity:.7}
-[data-f^=e] .e-form .chip.an{background:var(--papier)!important;color:var(--schwarz)!important;box-shadow:inset 0 0 0 1px var(--papier)}
-[data-f^=e] .e-form .hinweis{color:var(--leise)}
+[data-k2] .e-form{margin-top:30px;padding:32px var(--pad) 36px}
+[data-k2] .e-form .formular{gap:22px;margin-top:22px}
+[data-k2] .e-form legend{margin-bottom:8px}
+[data-k2] :is(.e-tage,.e-wahl){display:grid;gap:8px}
+[data-k2] .e-tage{grid-template-columns:repeat(5,minmax(0,1fr))}
+[data-k2] .e-wahl{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-k2] .e-wahl.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-k2] :is(.e-tage,.e-wahl) .chip{display:grid;place-content:center;min-height:48px;padding:0 4px!important;box-shadow:inset 0 0 0 1px var(--feldlinie);text-align:center;font-size:14px!important;line-height:1.15}
+[data-k2] .e-tage .chip{gap:4px;min-height:62px}
+[data-k2] .e-tage .chip small{font-size:11.5px;font-weight:500;color:inherit;opacity:.7}
+[data-k2] .e-form .chip.an{background:var(--papier)!important;color:var(--schwarz)!important;box-shadow:inset 0 0 0 1px var(--papier)}
+[data-k2] .e-form .hinweis{color:var(--leise)}
+
+/* F Katalog 2 Plus: E mit einer Blase statt der Leiste. Sie liegt in der Ebene über dem Schirm, schwebt unten und taucht beim Runterscrollen ab */
+[data-f^=f] .f-blase{position:absolute;left:0;right:0;bottom:16px;z-index:1;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:5px;border-radius:999px;background:rgba(21,18,15,.84);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(238,235,229,.14),0 14px 30px -12px rgba(21,18,15,.55);color:var(--papier);font-family:var(--f-text);transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}
+[data-f^=f] .f-nur-pc{display:none}
+[data-f^=f] .f-blase.weg{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+[data-f^=f] .f-blase button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap}
+[data-f^=f] .f-blase svg.i{width:21px;height:21px}
+[data-f^=f] .f-rund{width:48px}
+[data-f^=f] .f-rund:active,[data-f^=f] .f-zweit:active{background:rgba(238,235,229,.12)}
+[data-f^=f] .f-haupt{padding:0 20px 0 18px;background:var(--knopf);color:#fff}
+[data-f^=f] .f-haupt:active{background:#A82A16}
+[data-f^=f] .f-zweit{padding:0 18px 0 16px}
+[data-f^=f] .f-blase button:focus-visible{outline:2px solid var(--papier);outline-offset:2px}
+[data-f^=f] .s-fuss{padding-bottom:104px}
+[data-f^=f] .toast{bottom:84px}
+@media(prefers-reduced-motion:reduce){[data-f^=f] .f-blase{transition:none}}
 
 /* B Galerie: hell, Name in der Mitte, Gitarren einzeln im Passepartout, keine Leiste unten */
 .innen[data-v=b]{--g:#FFFFFF;--t:#191613;--kopf:rgba(255,255,255,.94);--kopflinie:#ECE8E1;--leiste:#FFFFFF;--flaeche:#F4F1EC;--tinte:#191613;--leise:#6A6359;--linie:#E6E1D9;--unterstrich:#B5AC9F;--knopf:#191613;--auf-knopf:#FFFFFF;--akzent:#A27C38;--rahmenlinie:#191613;--feld:#FFFFFF;--feldlinie:#CFC8BD;--toast-bg:#191613;--toast-text:#FFFFFF;--f-titel:"Cormorant Garamond",Garamond,"Times New Roman",serif;--f-text:Jost,Futura,system-ui,sans-serif;--f-karte:var(--f-titel);--w-titel:500;--w-marke:600;--w-karte:600;--w-liste:500;--w-zitat:500;--st-zitat:italic;--marke:21px;--ls-marke:0;--h1:38px;--lh1:1.03;--ls1:-.015em;--h2:30px;--h3:18.5px;--lh3:1.15;--ls3:-.005em;--h-liste:25px;--h-zitat:25px;--h-zwischen:24px;--h-gitarre:34px;--text:15px;--rund:0;--rund-bild:0;--karte-breite:56%;--karte-format:2/3;--karte-luecke:16px;--abstand:72px;--kopf-abstand:22px;--zeile:12px;--m-link:34px;--ls-knopf:.01em}
@@ -831,7 +849,7 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 .pc-fassung>h3{margin:0;display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.01em}
 .pc-fassung>h3 b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px}
 .pc-kurz{margin:0 0 8px;color:var(--leise-r);max-width:92ch}
-body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),body:not(.nebeneinander) .pc-reihe[data-zeige=b] .pc-fassung:not([data-v=b]),body:not(.nebeneinander) .pc-reihe[data-zeige=c] .pc-fassung:not([data-v=c]),body:not(.nebeneinander) .pc-reihe[data-zeige=d] .pc-fassung:not([data-v=d]),body:not(.nebeneinander) .pc-reihe[data-zeige=e] .pc-fassung:not([data-v=e]){display:none}
+body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),body:not(.nebeneinander) .pc-reihe[data-zeige=b] .pc-fassung:not([data-v=b]),body:not(.nebeneinander) .pc-reihe[data-zeige=c] .pc-fassung:not([data-v=c]),body:not(.nebeneinander) .pc-reihe[data-zeige=d] .pc-fassung:not([data-v=d]),body:not(.nebeneinander) .pc-reihe[data-zeige=e] .pc-fassung:not([data-v=e]),body:not(.nebeneinander) .pc-reihe[data-zeige=f] .pc-fassung:not([data-v=f]){display:none}
 .browser{zoom:var(--pc-zoom,.5);width:1282px;padding:0 1px 1px;border-radius:12px;background:var(--gehaeuse);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 34px 60px -36px rgba(0,0,0,.65)}
 .b-leiste{display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;align-items:center;height:40px;padding:0 14px}
 .b-punkte{display:flex;gap:8px}
@@ -842,7 +860,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 @media(max-width:599px){.pc-teil{margin-top:48px}.pc-reihe{gap:44px}.pc-kurz{display:none}}
 
 /* Was es nur am PC gibt, ist am Handy aus. Hüllen für den Aufbau am PC sind am Handy unsichtbar (display: contents), die Reihenfolge bleibt */
-.pc-nav,.a-pc-suche,.a-pc-termin,.d-pc-termin,.a-pc-nav,.a-seitenleiste,.d-setliste,.b-pc-bild,.nur-pc-fuss,.a-suche-grund,.e-nur-pc,.e-leiste-ort,.e-tel-pc{display:none}
+.pc-nav,.a-pc-suche,.a-pc-termin,.d-pc-termin,.a-pc-nav,.a-seitenleiste,.d-setliste,.b-pc-bild,.nur-pc-fuss,.a-suche-grund,.e-nur-pc,.e-leiste-ort,.e-tel-pc,.f-nur-pc,.f-pc-text{display:none}
 .pc-zwei,.pc-l,.pc-r,.d-kopfbild,.a-kopfbild,.b-kopfbild,.c-kopfbild,.a-wand-pc,.a-wand-inhalt,.korb-posten,.korb-summe,.a-kasse,.a-terminraster,.bc-terminkopf,.b-ueberkopf{display:contents}
 [data-v=b] .b-rechts{justify-self:end;display:flex;align-items:center}
 
@@ -1140,33 +1158,44 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
   [data-v=a] :is(.a-marken,.a-trefferliste){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
 
   /* ---------- E Katalog 2 am PC: Kopf ohne Terminknopf, dafür bleibt die Leiste unten stehen ---------- */
-  [data-f^=e] :is(.a-pc-termin,.e-kaufleiste){display:none}
-  [data-f^=e] .s-leiste{display:flex;align-items:stretch;height:56px;padding:0}
-  [data-f^=e] .e-leiste-ort{display:flex;align-items:center;gap:16px;flex:1;padding:0 var(--pad);font-size:14px;color:var(--leise-dunkel)}
-  [data-f^=e] .e-leiste-ort b{font-weight:600;color:var(--papier)}
-  [data-f^=e] .s-leiste button{display:flex;align-items:center;gap:10px;padding:0 24px;border-left:1px solid var(--linie-dunkel);font-size:14.5px;font-weight:500}
-  [data-f^=e] .s-leiste button:hover{background:rgba(238,235,229,.07)}
-  [data-f^=e] .s-leiste .a-leiste-termin{padding:0 34px;border-left:0;font-size:15.5px;font-weight:600}
-  [data-f^=e] .s-leiste .a-leiste-termin:hover{background:#A82A16}
-  [data-f^=e] .e-tel-handy{display:none}
-  [data-f^=e] .e-tel-pc{display:inline;font-variant-numeric:tabular-nums}
+  [data-k2] :is(.a-pc-termin,.e-kaufleiste){display:none}
+  [data-k2] .s-leiste{display:flex;align-items:stretch;height:56px;padding:0}
+  [data-k2] .e-leiste-ort{display:flex;align-items:center;gap:16px;flex:1;padding:0 var(--pad);font-size:14px;color:var(--leise-dunkel)}
+  [data-k2] .e-leiste-ort b{font-weight:600;color:var(--papier)}
+  [data-k2] .s-leiste button{display:flex;align-items:center;gap:10px;padding:0 24px;border-left:1px solid var(--linie-dunkel);font-size:14.5px;font-weight:500}
+  [data-k2] .s-leiste button:hover{background:rgba(238,235,229,.07)}
+  [data-k2] .s-leiste .a-leiste-termin{padding:0 34px;border-left:0;font-size:15.5px;font-weight:600}
+  [data-k2] .s-leiste .a-leiste-termin:hover{background:#A82A16}
+  [data-k2] .e-tel-handy{display:none}
+  [data-k2] .e-tel-pc{display:inline;font-variant-numeric:tabular-nums}
   /* Register: Name links, Marken und Preisspanne in der Mitte, Anzahl rechts */
-  [data-f^=e] .a-reg{margin-top:36px}
-  [data-f^=e] .a-reg-zeile{grid-template-columns:360px minmax(0,1fr) 88px;padding:22px 0}
-  [data-f^=e] .a-reg-name{grid-row:1/span 2}
-  [data-f^=e] .a-reg-marken{grid-column:2;grid-row:1;align-self:end;margin-top:0;font-size:15px;color:var(--tinte)}
-  [data-f^=e] .a-reg-preis{grid-column:2;grid-row:2;align-self:start;margin-top:5px;font-size:14px;color:var(--leise)}
-  [data-f^=e] .e-preise-kopf{margin-top:56px;font-size:30px}
-  [data-f^=e] .e-preise{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
-  [data-f^=e] .e-preise button,[data-f^=e] .e-preise button:nth-child(even){padding:20px 24px 22px;border-left:1px solid var(--linie)}
-  [data-f^=e] .e-preise button:first-child{padding-left:0;border-left:0}
-  [data-f^=e] .e-preise button:hover .e-preis-text{color:var(--knopf)}
-  [data-f^=e] .e-preis-text{font-size:28px}
-  [data-f^=e] .e-preis-zahl{font-size:13.5px}
+  [data-k2] .a-reg{margin-top:36px}
+  [data-k2] .a-reg-zeile{grid-template-columns:360px minmax(0,1fr) 88px;padding:22px 0}
+  [data-k2] .a-reg-name{grid-row:1/span 2}
+  [data-k2] .a-reg-marken{grid-column:2;grid-row:1;align-self:end;margin-top:0;font-size:15px;color:var(--tinte)}
+  [data-k2] .a-reg-preis{grid-column:2;grid-row:2;align-self:start;margin-top:5px;font-size:14px;color:var(--leise)}
+  [data-k2] .e-preise-kopf{margin-top:56px;font-size:30px}
+  [data-k2] .e-preise{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}
+  [data-k2] .e-preise button,[data-k2] .e-preise button:nth-child(even){padding:20px 24px 22px;border-left:1px solid var(--linie)}
+  [data-k2] .e-preise button:first-child{padding-left:0;border-left:0}
+  [data-k2] .e-preise button:hover .e-preis-text{color:var(--knopf)}
+  [data-k2] .e-preis-text{font-size:28px}
+  [data-k2] .e-preis-zahl{font-size:13.5px}
   /* Termin: das schwarze Formular links */
-  [data-f^=e] .a-terminraster>.e-form{align-self:start;margin-top:8px;padding:40px 44px 44px}
-  [data-f^=e] .e-tage .chip{min-height:66px}
-  [data-f^=e] :is(.e-tage,.e-wahl) .chip:not(.an):hover{box-shadow:inset 0 0 0 1px var(--papier)}
+  [data-k2] .a-terminraster>.e-form{align-self:start;margin-top:8px;padding:40px 44px 44px}
+  [data-k2] .e-tage .chip{min-height:66px}
+  [data-k2] :is(.e-tage,.e-wahl) .chip:not(.an):hover{box-shadow:inset 0 0 0 1px var(--papier)}
+
+  /* ---------- F Katalog 2 Plus am PC: die Blase unten in der Mitte, mit Nummer und Beschriftung ---------- */
+  [data-f^=f] .f-blase{bottom:24px;gap:2px;padding:6px}
+  [data-f^=f] .f-nur-pc{display:flex}
+  [data-f^=f] .f-nur-handy{display:none}
+  [data-f^=f] .f-pc-text{display:inline;font-variant-numeric:tabular-nums}
+  [data-f^=f] .f-rund{width:auto;padding:0 20px 0 18px;font-weight:500!important}
+  [data-f^=f] .f-rund:hover{background:rgba(238,235,229,.1)}
+  [data-f^=f] .f-haupt{padding:0 26px 0 22px}
+  [data-f^=f] .f-haupt:hover{background:#A82A16}
+  [data-f^=f] .s-fuss{padding-bottom:120px}
 
   /* ---------- B Galerie am PC: Name in der Mitte, viel Weiß ---------- */
   [data-v=b] :is(.site,.ebene){--pad:72px;--abstand:120px;--h2:44px;--h-liste:30px}
@@ -1309,7 +1338,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 <div class="rahmen">
   <header class="kopf">
     <h1>Designvergleich Website</h1>
-    <p>Fünf Entwürfe für die Website, oben am Handy und weiter unten am PC. Alles lässt sich antippen. <b>Neu ist E in der zweiten Reihe: der Katalog mit deinem Feedback.</b> Sag mir einfach einen Buchstaben.</p>
+    <p>Sechs Entwürfe für die Website, oben am Handy und weiter unten am PC. Alles lässt sich antippen. <b>Neu ist F in der zweiten Reihe: Katalog 2 Plus, mit der Blase unten statt der Leiste.</b> Sag mir einfach einen Buchstaben.</p>
   </header>
 
   <div class="werkzeug">
@@ -1324,15 +1353,28 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
     <label class="gleich"><input type="checkbox" id="gleich" checked> Alle gleich bedienen</label>
   </div>
 
+  <div class="auswahl-zeile">
+    <span class="auswahl-feld"><select id="auswahl" aria-label="Entwurf zeigen">
+      <option value="d">D Feinschliff</option>
+      <option value="a">A Katalog</option>
+      <option value="b">B Galerie</option>
+      <option value="c">C Fotowand</option>
+      <option value="e">E Katalog 2</option>
+      <option value="f">F Katalog 2 Plus</option>
+    </select></span>
+    <button type="button" class="auswahl-pc" data-zum-pc>Am PC ansehen</button>
+  </div>
+
   <div class="umschalter" role="group" aria-label="Entwurf zeigen">
     <button type="button" data-v="d" aria-pressed="false">D<small>Feinschliff</small></button>
     <button type="button" data-v="a" aria-pressed="false">A<small>Katalog</small></button>
     <button type="button" data-v="b" aria-pressed="false">B<small>Galerie</small></button>
     <button type="button" data-v="c" aria-pressed="false">C<small>Fotowand</small></button>
-    <button type="button" data-v="e" aria-pressed="true">E<small>Katalog 2</small></button>
+    <button type="button" data-v="e" aria-pressed="false">E<small>Katalog 2</small></button>
+    <button type="button" data-v="f" aria-pressed="true">F<small>Katalog 2 Plus</small></button>
   </div>
 
-  <main class="reihe" data-zeige="e">
+  <main class="reihe" data-zeige="f">
     <section class="fassung" data-v="d" aria-labelledby="name-d">
       <h2 id="name-d"><b>D</b>Feinschliff</h2>
       <p class="kurz">Eure jetzige Seite: gleicher Aufbau, gleiche Farben, Bennys Schrift. Nur feiner und ohne KI-Look.</p>
@@ -1382,13 +1424,25 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
     <section class="fassung" data-v="e" aria-labelledby="name-e">
       <h2 id="name-e"><b>E</b>Katalog 2</h2>
       <p class="kurz">Der Katalog mit deinem Feedback: kräftige Schrift, unten immer dieselbe schmale Leiste mit dem Sofa, die Gitarrenwand als Liste ohne Artikelnummern.</p>
-      <div class="handy"><div class="innen" data-v="a" data-f="e"><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf E im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <div class="handy"><div class="innen" data-v="a" data-f="e" data-k2><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf E im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       <ul class="merkmale">
         <li><span>Basis</span><span>Alles aus A: Archivo kräftig, Papier, Schwarz und Signalrot, Suche, Filter, Datenblatt</span></li>
         <li><span>Start</span><span>Die Kategorien als klare Liste mit Marken und Preisspanne, ohne Striche. Darunter der Einstieg nach Preis</span></li>
         <li><span>Leiste</span><span>Unten auf jeder Seite: Anrufen, WhatsApp und Sofa-Termin mit dem Sofa. Bei einer Gitarre Anspielen und Warenkorb statt Preis</span></li>
         <li><span>Termin</span><span>Tag, Uhrzeit und Getränk als gleich große Kästen wie in D, auf Schwarz</span></li>
         <li><span>Raus</span><span>Artikelnummern und die Preisstriche</span></li>
+      </ul>
+    </section>
+
+    <section class="fassung" data-v="f" aria-labelledby="name-f">
+      <h2 id="name-f"><b>F</b>Katalog 2 Plus</h2>
+      <p class="kurz">Wie E, nur noch freier: Anrufen, WhatsApp und Sofa-Termin schweben unten als Blase. Beim Runterscrollen taucht sie ab, beim Hochscrollen kommt sie wieder.</p>
+      <div class="handy"><div class="innen" data-v="a" data-f="f" data-k2><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf F im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <ul class="merkmale">
+        <li><span>Basis</span><span>Alles aus E: Schrift und Farben vom Katalog, Liste ohne Artikelnummern, Einstieg nach Preis, Termin mit Kästen</span></li>
+        <li><span>Blase</span><span>Statt der Leiste unten eine runde Blase wie bei Apple: Anrufen, WhatsApp und rot „Sofa-Termin anfragen“. Runterscrollen: weg. Hochscrollen: wieder da</span></li>
+        <li><span>Gitarre</span><span>Die Blase zeigt „Anspielen“ und „In den Warenkorb“</span></li>
+        <li><span>Am PC</span><span>Die Blase schwebt unten in der Mitte, mit Nummer und Beschriftung</span></li>
       </ul>
     </section>
   </main>
@@ -1398,11 +1452,16 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
       <h2 id="pc-titel">Am PC</h2>
       <p>Dieselbe Website in einem Fenster wie am Laptop. Es ist keine zweite Seite: Sie merkt, dass mehr Platz da ist, und ordnet sich anders an. Auch hier lässt sich alles anklicken.</p>
     </header>
-    <div class="pc-reihe" data-zeige="e">
+    <div class="pc-reihe" data-zeige="f">
+      <section class="pc-fassung" data-v="f" aria-labelledby="pc-name-f">
+        <h3 id="pc-name-f"><b>F</b>Katalog 2 Plus am PC</h3>
+        <p class="pc-kurz">Wie E, aber ohne Leiste: Nummer, WhatsApp und Sofa-Termin schweben als Blase unten in der Mitte. Beim Runterscrollen taucht sie ab, beim Hochscrollen kommt sie wieder.</p>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="f-pc" data-k2><div class="screen" tabindex="0" role="region" aria-label="Entwurf F am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      </section>
       <section class="pc-fassung" data-v="e" aria-labelledby="pc-name-e">
         <h3 id="pc-name-e"><b>E</b>Katalog 2 am PC</h3>
         <p class="pc-kurz">Wie A, nur ruhiger: oben Logo, Suche und Warenkorb, darunter die Kategorien. Die schmale Leiste mit Anrufen, WhatsApp und Sofa-Termin bleibt auch am PC unten stehen, links steht der Showroom.</p>
-        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="e-pc"><div class="screen" tabindex="0" role="region" aria-label="Entwurf E am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="e-pc" data-k2><div class="screen" tabindex="0" role="region" aria-label="Entwurf E am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       </section>
       <section class="pc-fassung" data-v="d" aria-labelledby="pc-name-d">
         <h3 id="pc-name-d"><b>D</b>Feinschliff am PC</h3>
@@ -1429,7 +1488,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 
   <footer class="fuss">
     <p>Zum Antippen: Startseite, Menü, Gitarrenwand mit Kategorien (11 echte Instrumente aus dem Shop als Beispiel), die Seite einer Gitarre, Warenkorb, Showroom &amp; Termin (ohne „Bereitlegen“, dafür mit einer Notiz, wie Benny es möchte), Über uns und Ankauf &amp; Tausch. Anrufen, WhatsApp und Kasse sind nur angedeutet.</p>
-    <p>D ist eure Seite, wie sie heute im Shop steht, Stück für Stück aufgeräumt. A ist ganz neu gedacht und kann alles, was der Shop kann: Suche mit Treffern beim Tippen, Filter und Sortieren, „Kürzlich verkauft“, das Formular „Gitarre bewerten lassen“ und häufige Fragen. Die Zahlen im Register von A sind echt, Stand 02.12.2026. E ist A mit deinem Feedback, „Am PC“ steht E deshalb ganz oben.</p>
+    <p>D ist eure Seite, wie sie heute im Shop steht, Stück für Stück aufgeräumt. A ist ganz neu gedacht und kann alles, was der Shop kann: Suche mit Treffern beim Tippen, Filter und Sortieren, „Kürzlich verkauft“, das Formular „Gitarre bewerten lassen“ und häufige Fragen. Die Zahlen im Register von A sind echt, Stand 02.12.2026. E ist A mit deinem Feedback, F ist E mit der Blase statt der Leiste. „Am PC“ stehen F und E deshalb ganz oben.</p>
     <p>Handy und PC sind dieselbe Website. Shopify zeigt allen dasselbe Theme, es ordnet sich je nach Breite des Bildschirms an. Darum ändert sich am PC nur der Aufbau, Farben, Schriften und Texte bleiben gleich.</p>
     <p>Mischen geht auch, z. B. „D, aber die Kategorien von C“. Fotos und Texte kommen aus dem Shop, Bennys Beschreibungen wörtlich. Was Claude vorgeschlagen hat, trägt auf der Website „(-Simon)“, hier nicht. Wird eine neue Schrift gewählt, sieht Benny sie vorher, denn Zilla Slab hat er ausgesucht. Stand 02.12.2026.</p>
   </footer>
@@ -1565,12 +1624,14 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   const PREISE = [{ id: 'unter1500', text: 'unter 1.500 €', von: 0, bis: 1500 }, { id: 'bis3000', text: '1.500 bis 3.000 €', von: 1500, bis: 3000 }, { id: 'bis6000', text: '3.000 bis 6.000 €', von: 3000, bis: 6000 }, { id: 'ab6000', text: 'ab 6.000 €', von: 6000, bis: Infinity }];
   const SORTEN = [['empfohlen', 'Empfohlen'], ['preis-auf', 'Preis aufsteigend'], ['preis-ab', 'Preis absteigend'], ['jahr', 'Baujahr, neueste zuerst']];
   const ohneFilter = () => ({ marken: [], preis: '', zustand: '' });
-  const FASSUNGEN = ['d', 'a', 'b', 'c', 'e'];
+  const FASSUNGEN = ['d', 'a', 'b', 'c', 'e', 'f'];
   /* Jeder Entwurf zweimal: als Handy (d) und als PC-Fenster (d-pc). Beide zeigen dieselbe Seite, die Breite des Fensters entscheidet über den Aufbau */
   const RAHMEN = [...FASSUNGEN, ...FASSUNGEN.map((v) => v + '-pc')];
-  /* E ist der Katalog mit Simons Feedback (S43): Er nutzt alles von A und ändert nur, was istE() abfragt */
-  const fassung = (v) => (v[0] === 'e' ? 'a' : v[0]);
-  const istE = (v) => v[0] === 'e';
+  /* E ist der Katalog mit Simons Feedback (S42): Er nutzt alles von A und ändert nur, was istE() abfragt */
+  const fassung = (v) => ('ef'.includes(v[0]) ? 'a' : v[0]);
+  /* F Katalog 2 Plus ist E mit der Blase statt der Leiste unten. istE() gilt deshalb für E und F */
+  const istE = (v) => 'ef'.includes(v[0]);
+  const istF = (v) => v[0] === 'f';
   const aSuchtext = (v) => (istE(v) ? 'Marke, Modell oder Baujahr' : 'Marke, Modell oder GC-Nummer');
   const amPC = (v) => v.endsWith('-pc');
   const zustand = Object.fromEntries(RAHMEN.map((v) => [v, { seite: 'start', id: 'es335', kat: 'alle', menue: false, suche: false, blatt: false, notiz: '', ansicht: 'liste', sort: 'empfohlen', filter: ohneFilter(), korb: [] }]));
@@ -1630,6 +1691,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   function leiste(v) {
     if (fassung(v) === 'b') return '';
     if (fassung(v) === 'd') return `<nav class="s-leiste"><button data-geh="hinweis:anrufen">${ic('tel')}<span>Anrufen</span></button><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button class="d-leiste-termin" data-geh="termin">Sofa-Termin</button></nav>`;
+    if (istF(v)) return '';
     if (istE(v)) return eLeiste();
     if (fassung(v) === 'a') return `<nav class="s-leiste"><button data-geh="hinweis:anrufen">${ic('tel')}<span>Anrufen</span></button><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button class="a-leiste-termin" data-geh="termin">Sofa-Termin</button></nav>`;
     return `<nav class="s-leiste"><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button data-geh="termin">${ic('sofa')}<span>Sofa-Termin anfragen</span></button></nav>`;
@@ -1637,6 +1699,17 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
 
   /* E: unten auf jeder Seite dieselbe schmale Leiste, das Sofa als Zeichen für den Termin. Am PC steht links noch der Showroom */
   const eLeiste = (extra = '') => `<nav class="s-leiste e-leiste${extra}" aria-label="Kontakt"><p class="e-leiste-ort"><b>Showroom in Lage</b><span>Anspielen nach kurzer Terminvereinbarung</span></p><button data-geh="hinweis:anrufen">${ic('tel')}<span class="e-tel-handy">Anrufen</span><span class="e-tel-pc">+49 178 8880488</span></button><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button class="a-leiste-termin" data-geh="termin">${ic('sofa')}<span>Sofa-Termin</span></button></nav>`;
+
+  /* F: Anrufen, WhatsApp und Sofa-Termin als Blase, die über der Seite schwebt (liegt in der Ebene über dem Schirm).
+     Bei einer Gitarre am Handy Anspielen und Warenkorb. Am PC mit Nummer und Beschriftung */
+  function fBlase(v) {
+    const z = zustand[v];
+    const kontakt = (extra) => `<div class="f-blase${extra}" role="group" aria-label="Kontakt"><button class="f-rund" data-geh="hinweis:anrufen" aria-label="Anrufen">${ic('tel')}<span class="f-pc-text">+49 178 8880488</span></button><button class="f-rund" data-geh="hinweis:wa" aria-label="Auf WhatsApp schreiben">${ic('wa')}<span class="f-pc-text">Auf WhatsApp schreiben</span></button><button class="f-haupt" data-geh="termin">${ic('sofa')}Sofa-Termin anfragen</button></div>`;
+    if (z.seite !== 'gitarre') return kontakt('');
+    const g = nach[z.id];
+    const korb = z.korb.includes(g.id) ? '<button class="f-haupt" data-geh="korb">Zum Warenkorb</button>' : `<button class="f-haupt" data-geh="korb+:${g.id}">In den Warenkorb</button>`;
+    return `<div class="f-blase f-nur-handy" role="group" aria-label="Kaufen"><button class="f-zweit" data-geh="anspielen:${g.id}">${ic('sofa')}Anspielen</button>${korb}</div>${kontakt(' f-nur-pc')}`;
+  }
 
   /* ---------- Seiten ---------- */
   function start(v) {
@@ -1936,7 +2009,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
       <section class="a-abschnitt"><h2 class="a-h3">Versand und Abholung</h2><dl class="a-tabelle"><div><dt>Deutschland</dt><dd>20 €</dd></div><div><dt>EU</dt><dd>70 €</dd></div><div><dt>Weltweit</dt><dd>250 €</dd></div><div><dt>Abholen in Lage</dt><dd>kostenlos</dd></div></dl><p class="a-klein">Versand mit DHL.</p><button class="s-link a-tausch" data-geh="ankauf">Alte Gitarre in Zahlung geben?</button></section></div></div>
       <section class="a-abschnitt"><h2 class="a-h3">Daneben an der Wand</h2><div class="a-liste">${daneben.map(aZeile).join('')}</div></section>
       <div style="height:32px"></div>
-      ${e ? `<div class="kaufleiste e-kaufleiste"><button class="e-kl-anspielen" data-geh="anspielen:${g.id}">${ic('sofa')}<span>Anspielen</span></button>${korbKnopf(' e-kl-korb')}</div>` : `<div class="kaufleiste a-kaufleiste"><span class="a-kl-preis"><small>${g.sku}</small>${euro(g.preis)}</span>${korbKnopf('')}</div>`}`;
+      ${istF(v) ? '' : e ? `<div class="kaufleiste e-kaufleiste"><button class="e-kl-anspielen" data-geh="anspielen:${g.id}">${ic('sofa')}<span>Anspielen</span></button>${korbKnopf(' e-kl-korb')}</div>` : `<div class="kaufleiste a-kaufleiste"><span class="a-kl-preis"><small>${g.sku}</small>${euro(g.preis)}</span>${korbKnopf('')}</div>`}`;
   }
 
   function aKorb(v) {
@@ -2103,11 +2176,11 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const pos = s.scrollTop;
     /* Auf der Seite einer Gitarre steht am Handy unten die Kaufleiste statt Fuß und Leiste. Am PC kommt der Fuß wieder dazu */
     /* In E bleibt am PC auch bei einer Gitarre die Leiste stehen */
-    const unten = z.seite === 'gitarre' ? fuss(v).replace('class="s-fuss"', 'class="s-fuss nur-pc-fuss"') + (istE(v) ? eLeiste(' e-nur-pc') : '') : fuss(v) + leiste(v);
+    const unten = z.seite === 'gitarre' ? fuss(v).replace('class="s-fuss"', 'class="s-fuss nur-pc-fuss"') + (istE(v) && !istF(v) ? eLeiste(' e-nur-pc') : '') : fuss(v) + leiste(v);
     s.innerHTML = mitBildern(`<div class="site">${kopf(v)}<main class="s-main">${SEITEN[z.seite](v)}</main>${unten}</div>`);
     const blatt = ebenen[v].querySelector('.a-blatt-inhalt');
     const blattPos = blatt ? blatt.scrollTop : 0;
-    ebenen[v].innerHTML = mitBildern(menue(v) + (fassung(v) === 'a' ? aEbene(v) : ''));
+    ebenen[v].innerHTML = mitBildern((istF(v) ? fBlase(v) : '') + menue(v) + (fassung(v) === 'a' ? aEbene(v) : ''));
     const blattNeu = ebenen[v].querySelector('.a-blatt-inhalt');
     if (blattNeu) blattNeu.scrollTop = blattPos;
     s.scrollTop = nachOben ? 0 : pos;
@@ -2188,6 +2261,17 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     };
     innen.addEventListener('mouseover', zeigeAuf);
     innen.addEventListener('focusin', zeigeAuf);
+    /* F: runter scrollen schickt die Blase weg, hoch scrollen holt sie zurück. Ganz oben ist sie immer da */
+    if (istF(v)) {
+      let zuletzt = 0;
+      schirme[v].addEventListener('scroll', () => {
+        const y = schirme[v].scrollTop;
+        const d = y - zuletzt;
+        if (y > 80 && d < 6 && d > -10) return;
+        ebenen[v].querySelectorAll('.f-blase').forEach((b) => b.classList.toggle('weg', y > 80 && d > 0));
+        zuletzt = y;
+      }, { passive: true });
+    }
     innen.addEventListener('click', (e) => {
       const chip = e.target.closest('[data-chip]');
       if (chip) { chip.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.toggle('an', c === chip)); return; }
@@ -2227,17 +2311,23 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   const reihe = document.querySelector('.reihe');
   const pcReihe = document.querySelector('.pc-reihe');
   const umschalter = [...document.querySelectorAll('.umschalter button')];
+  const auswahl = document.getElementById('auswahl');
   const zeige = (v) => {
-    if (!/^[a-e]$/.test(v)) v = 'e';
+    if (!/^[a-f]$/.test(v)) v = 'f';
     reihe.dataset.zeige = v;
     pcReihe.dataset.zeige = v;
     umschalter.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.v === v)));
+    auswahl.value = v;
   };
-  umschalter.forEach((k) => k.addEventListener('click', () => {
-    zeige(k.dataset.v);
-    try { history.replaceState(null, '', '#' + k.dataset.v); } catch (e) { /* ohne Adresse geht es auch */ }
-  }));
+  const waehle = (v) => {
+    zeige(v);
+    try { history.replaceState(null, '', '#' + v); } catch (e) { /* ohne Adresse geht es auch */ }
+  };
+  umschalter.forEach((k) => k.addEventListener('click', () => waehle(k.dataset.v)));
+  /* Am Handy: eine schmale Zeile mit Auswahl statt der großen Knöpfe */
+  auswahl.addEventListener('change', () => { waehle(auswahl.value); passe(); });
   window.addEventListener('hashchange', () => zeige(location.hash.slice(1)));
+  document.querySelector('[data-zum-pc]').addEventListener('click', () => document.getElementById('pc-titel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   zeige(location.hash.slice(1));
 
   const wurzel = document.documentElement;
