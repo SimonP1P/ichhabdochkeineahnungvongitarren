@@ -205,7 +205,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system
 .nebeneinander .fassung{width:calc(412px*var(--zoom));grid-template-areas:"handy" "titel" "kurz" "merkmale"}
 .nebeneinander .fassung>h2,.nebeneinander .fassung h2:where(:not([data-v=a] *)){margin-top:12px}
 .nebeneinander .kurz{min-height:4.6em}
-body:not(.nebeneinander) .reihe[data-zeige=a] .fassung:not([data-v=a]),body:not(.nebeneinander) .reihe[data-zeige=b] .fassung:not([data-v=b]),body:not(.nebeneinander) .reihe[data-zeige=c] .fassung:not([data-v=c]),body:not(.nebeneinander) .reihe[data-zeige=d] .fassung:not([data-v=d]),body:not(.nebeneinander) .reihe[data-zeige=e] .fassung:not([data-v=e]),body:not(.nebeneinander) .reihe[data-zeige=f] .fassung:not([data-v=f]),body:not(.nebeneinander) .reihe[data-zeige=g] .fassung:not([data-v=g]),body:not(.nebeneinander) .reihe[data-zeige=h] .fassung:not([data-v=h]){display:none}
+body:not(.nebeneinander) .reihe[data-zeige=a] .fassung:not([data-v=a]),body:not(.nebeneinander) .reihe[data-zeige=b] .fassung:not([data-v=b]),body:not(.nebeneinander) .reihe[data-zeige=c] .fassung:not([data-v=c]),body:not(.nebeneinander) .reihe[data-zeige=d] .fassung:not([data-v=d]),body:not(.nebeneinander) .reihe[data-zeige=e] .fassung:not([data-v=e]),body:not(.nebeneinander) .reihe[data-zeige=f] .fassung:not([data-v=f]),body:not(.nebeneinander) .reihe[data-zeige=g] .fassung:not([data-v=g]),body:not(.nebeneinander) .reihe[data-zeige=h] .fassung:not([data-v=h]),body:not(.nebeneinander) .reihe[data-zeige=i] .fassung:not([data-v=i]),body:not(.nebeneinander) .reihe[data-zeige=j] .fassung:not([data-v=j]){display:none}
 @media(min-width:900px){.kopf{grid-template-columns:minmax(0,auto) minmax(0,1fr)}}
 @media(min-width:760px){body:not(.nebeneinander) .fassung{grid-template-columns:auto minmax(0,380px);grid-template-areas:"handy titel" "handy kurz" "handy merkmale" "handy .";grid-template-rows:auto auto auto 1fr;column-gap:44px}body:not(.nebeneinander) .fassung>h2,body:not(.nebeneinander) .fassung h2:where(:not([data-v=a] *)){margin-top:10px}}
 /* Am Handy statt Überschrift und großer Knöpfe nur eine schmale Zeile: Auswahl des Entwurfs und ein Sprung zu „Am PC“ */
@@ -664,10 +664,11 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 
 /* G Katalog 3: A mit Timons Feedback (S42). Das Fenster trägt data-v="a", eigene Regeln über data-f="g".
    Blau von Bennys Sofa statt Signalrot, oben das Foto und Bennys Satz, Kategorien mit Foto ohne Zahlen,
-   Suchfeld direkt auf der Gitarrenwand, Kategorien im Menü zum Aufklappen, beim Termin das Foto unten */
+   Suchfeld direkt auf der Gitarrenwand, Kategorien im Menü zum Aufklappen, beim Termin das Foto unten.
+   Suche, Menü und die große Schrift für Bennys Satz gelten über data-g auch für I und J */
 .innen[data-f^=g]{--knopf:#23457D;--akzent:#23457D}
 [data-f^=g] .g-kopfbild .a-hero{padding-top:22px}
-[data-f^=g] .g-gross{font-size:44px;line-height:.94}
+[data-g] .g-gross{font-size:44px;line-height:.94}
 [data-f^=g] .g-kats{margin-top:18px;border-top:2px solid var(--tinte)}
 [data-f^=g] .g-kat{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:12px 0;border-bottom:1px solid var(--linie);text-align:left}
 [data-f^=g] .g-kat:active{background:rgba(21,18,15,.04)}
@@ -677,24 +678,24 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-f^=g] .g-kat-marken{font-size:13px;line-height:1.35;color:var(--leise)}
 [data-f^=g] .g-kat svg.i{width:20px;height:20px;color:var(--leise)}
 [data-f^=g] .g-kats~.s-knopf{margin-top:20px}
-[data-f^=g] .g-suche{display:flex;align-items:center;gap:10px;height:48px;margin:18px var(--pad) 0;padding:0 14px;background:var(--feld);box-shadow:inset 0 0 0 1px var(--feldlinie);color:var(--leise);cursor:text}
-[data-f^=g] .g-suche:focus-within{box-shadow:inset 0 0 0 2px var(--knopf)}
-[data-f^=g] .g-suche svg.i{flex:0 0 auto;width:18px;height:18px}
-[data-f^=g] .g-suche input{flex:1;min-width:0;height:100%;border:0;padding:0;background:none;font:inherit;font-size:16px;color:var(--tinte);outline:0}
-[data-f^=g] .g-suche input::placeholder{color:var(--leise);opacity:1}
-[data-f^=g] .g-suche input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+[data-g] .g-suche{display:flex;align-items:center;gap:10px;height:48px;margin:18px var(--pad) 0;padding:0 14px;background:var(--feld);box-shadow:inset 0 0 0 1px var(--feldlinie);color:var(--leise);cursor:text}
+[data-g] .g-suche:focus-within{box-shadow:inset 0 0 0 2px var(--knopf)}
+[data-g] .g-suche svg.i{flex:0 0 auto;width:18px;height:18px}
+[data-g] .g-suche input{flex:1;min-width:0;height:100%;border:0;padding:0;background:none;font:inherit;font-size:16px;color:var(--tinte);outline:0}
+[data-g] .g-suche input::placeholder{color:var(--leise);opacity:1}
+[data-g] .g-suche input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .g-ergebnis{display:contents}
-[data-f^=g] .g-alle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-bottom:14px;padding:0 14px;background:var(--knopf);color:#fff;font-weight:600;font-size:15px;text-align:left}
-[data-f^=g] .g-alle svg.i{width:18px;height:18px}
-[data-f^=g] .g-m-wand{display:flex;align-items:stretch;border-bottom:1px solid var(--linie)}
-[data-f^=g] .g-m-wand .a-m-haupt{flex:1;border-bottom:0}
-[data-f^=g] .g-m-auf{flex:0 0 52px;display:grid;place-items:center;margin-right:-8px}
-[data-f^=g] .g-m-auf i{position:relative;width:20px;height:20px}
-[data-f^=g] .g-m-auf i::before,[data-f^=g] .g-m-auf i::after{content:"";position:absolute;left:0;top:9px;width:20px;height:2px;background:currentColor;transition:transform .2s ease}
-[data-f^=g] .g-m-auf i::after{transform:rotate(90deg)}
-[data-f^=g] .g-m-auf[aria-expanded=true] i::after{transform:rotate(0)}
-[data-f^=g] .a-m-kats[hidden]{display:none}
-@media(prefers-reduced-motion:reduce){[data-f^=g] .g-m-auf i::after{transition:none}}
+[data-g] .g-alle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-bottom:14px;padding:0 14px;background:var(--knopf);color:#fff;font-weight:600;font-size:15px;text-align:left}
+[data-g] .g-alle svg.i{width:18px;height:18px}
+[data-g] .g-m-wand{display:flex;align-items:stretch;border-bottom:1px solid var(--linie)}
+[data-g] .g-m-wand .a-m-haupt{flex:1;border-bottom:0}
+[data-g] .g-m-auf{flex:0 0 52px;display:grid;place-items:center;margin-right:-8px}
+[data-g] .g-m-auf i{position:relative;width:20px;height:20px}
+[data-g] .g-m-auf i::before,[data-g] .g-m-auf i::after{content:"";position:absolute;left:0;top:9px;width:20px;height:2px;background:currentColor;transition:transform .2s ease}
+[data-g] .g-m-auf i::after{transform:rotate(90deg)}
+[data-g] .g-m-auf[aria-expanded=true] i::after{transform:rotate(0)}
+[data-g] .a-m-kats[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){[data-g] .g-m-auf i::after{transition:none}}
 
 /* H Katalog 2 Dunkel: F im Darkmode, alle Knöpfe eckig, auch die Leiste unten (Simons Wunsch, S42). Das Fenster trägt data-v="a", data-k2 und data-blase wie F.
    Fast schwarzer Grund, Schrift in Creme. Der wichtigste Knopf in Creme statt Rot, Farbe bringen nur die Fotos.
@@ -718,6 +719,37 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-f^=h] .f-haupt:active{background:#FFFFFF}
 [data-f^=h] .f-zweit{box-shadow:inset 0 0 0 1px rgba(236,232,225,.32)}
 [data-f^=h] .f-blase button:focus-visible{outline-color:#ECE8E1}
+
+/* I Katalog 4: F mit Timons zweitem Feedback (S42). Das Fenster trägt data-v="a", data-k2, data-g und data-i, am PC dazu data-blase.
+   Am Handy keine Leiste unten, „Termin“ steht oben im Kopf. Am PC bleibt die Leiste, jetzt eckig.
+   Start mit Bennys Satz und den Kategorien nur mit Namen. Suche und Menü wie G, Uhrzeit in einer Reihe. Alle Knöpfe eckig. Gilt über data-i auch für J */
+[data-i] .k-rechts{gap:0}
+[data-i] .a-marke b{white-space:nowrap}
+[data-i] .i-termin{min-height:36px;margin-right:4px;padding:0 11px;font-size:14px;font-weight:600}
+[data-i] .i-termin svg.i,[data-i] .i-lang{display:none}
+[data-i] .k-zahl{border-radius:0}
+[data-i] .i-kats{margin-top:18px;border-top:2px solid var(--tinte);border-bottom:2px solid var(--tinte)}
+[data-i] .i-kat{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:17px 0 16px;text-align:left}
+[data-i] .i-kat+.i-kat{border-top:1px solid var(--linie)}
+[data-i] .i-kat:active{background:color-mix(in srgb,var(--tinte) 5%,transparent)}
+[data-i] .i-kat .a-reg-name{font-size:27px}
+[data-i] .i-kat svg.i{flex:0 0 auto;width:22px;height:22px;color:var(--leise)}
+[data-i] .i-kats~.s-knopf{margin-top:28px}
+[data-i] .e-preise button{min-height:58px;align-content:center}
+[data-i] .e-wahl.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+[data-i] .e-wahl.vier .chip{padding:0 2px!important;font-size:13px!important}
+[data-i] .f-blase,[data-i] .f-blase button{border-radius:0}
+
+/* J Katalog 4 Dunkel: I im Darkmode, sonst alles gleich, auch die Farben: Rot für den wichtigsten Knopf und den Ankauf.
+   Dunkler Grund, Schrift in Creme. Was in I schwarz ist (Termin, Benny, Menü, Fuß), ist hier noch dunkler.
+   Wie in H stehen --papier und --schwarz auf der Seite vertauscht, in den schwarzen Flächen gelten sie wieder normal */
+.innen[data-f^=j]{color-scheme:dark;--g:#1C1916;--t:#EEEBE5;--kopf:#1C1916;--kopflinie:rgba(238,235,229,.1);--flaeche:#2B2723;--tinte:#EEEBE5;--leise:#ABA397;--linie:rgba(238,235,229,.14);--linie-stark:#EEEBE5;--unterstrich:rgba(238,235,229,.4);--rahmenlinie:#EEEBE5;--feld:#25211D;--feldlinie:#6B645A;--toast-bg:#EEEBE5;--toast-text:#15120F;--papier:#1C1916;--schwarz:#EEEBE5}
+[data-f^=j] :is(.a-dunkel,.s-fuss,.m-panel){--papier:#EEEBE5;--schwarz:#0F0D0B;--feld:#1E1B18;background:#0F0D0B}
+[data-f^=j] .a-rot .s-knopf{color:#15120F!important}
+[data-f^=j] .a-tabelle.zebra div:nth-child(odd){background:rgba(238,235,229,.05)}
+[data-f^=j] :is(.a-reg-zeile,.e-preise button):active{background:rgba(238,235,229,.05)}
+[data-f^=j] .f-blase{background:rgba(15,13,11,.88);box-shadow:inset 0 0 0 1px rgba(238,235,229,.16),0 18px 36px -14px rgba(0,0,0,.75);color:#EEEBE5}
+[data-f^=j] .f-blase button:focus-visible{outline-color:#EEEBE5}
 
 /* B Galerie: hell, Name in der Mitte, Gitarren einzeln im Passepartout, keine Leiste unten */
 .innen[data-v=b]{--g:#FFFFFF;--t:#191613;--kopf:rgba(255,255,255,.94);--kopflinie:#ECE8E1;--leiste:#FFFFFF;--flaeche:#F4F1EC;--tinte:#191613;--leise:#6A6359;--linie:#E6E1D9;--unterstrich:#B5AC9F;--knopf:#191613;--auf-knopf:#FFFFFF;--akzent:#A27C38;--rahmenlinie:#191613;--feld:#FFFFFF;--feldlinie:#CFC8BD;--toast-bg:#191613;--toast-text:#FFFFFF;--f-titel:"Cormorant Garamond",Garamond,"Times New Roman",serif;--f-text:Jost,Futura,system-ui,sans-serif;--f-karte:var(--f-titel);--w-titel:500;--w-marke:600;--w-karte:600;--w-liste:500;--w-zitat:500;--st-zitat:italic;--marke:21px;--ls-marke:0;--h1:38px;--lh1:1.03;--ls1:-.015em;--h2:30px;--h3:18.5px;--lh3:1.15;--ls3:-.005em;--h-liste:25px;--h-zitat:25px;--h-zwischen:24px;--h-gitarre:34px;--text:15px;--rund:0;--rund-bild:0;--karte-breite:56%;--karte-format:2/3;--karte-luecke:16px;--abstand:72px;--kopf-abstand:22px;--zeile:12px;--m-link:34px;--ls-knopf:.01em}
@@ -912,7 +944,7 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 .pc-fassung>h3{margin:0;display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.01em}
 .pc-fassung>h3 b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px}
 .pc-kurz{margin:0 0 8px;color:var(--leise-r);max-width:92ch}
-body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),body:not(.nebeneinander) .pc-reihe[data-zeige=b] .pc-fassung:not([data-v=b]),body:not(.nebeneinander) .pc-reihe[data-zeige=c] .pc-fassung:not([data-v=c]),body:not(.nebeneinander) .pc-reihe[data-zeige=d] .pc-fassung:not([data-v=d]),body:not(.nebeneinander) .pc-reihe[data-zeige=e] .pc-fassung:not([data-v=e]),body:not(.nebeneinander) .pc-reihe[data-zeige=f] .pc-fassung:not([data-v=f]),body:not(.nebeneinander) .pc-reihe[data-zeige=g] .pc-fassung:not([data-v=g]),body:not(.nebeneinander) .pc-reihe[data-zeige=h] .pc-fassung:not([data-v=h]){display:none}
+body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),body:not(.nebeneinander) .pc-reihe[data-zeige=b] .pc-fassung:not([data-v=b]),body:not(.nebeneinander) .pc-reihe[data-zeige=c] .pc-fassung:not([data-v=c]),body:not(.nebeneinander) .pc-reihe[data-zeige=d] .pc-fassung:not([data-v=d]),body:not(.nebeneinander) .pc-reihe[data-zeige=e] .pc-fassung:not([data-v=e]),body:not(.nebeneinander) .pc-reihe[data-zeige=f] .pc-fassung:not([data-v=f]),body:not(.nebeneinander) .pc-reihe[data-zeige=g] .pc-fassung:not([data-v=g]),body:not(.nebeneinander) .pc-reihe[data-zeige=h] .pc-fassung:not([data-v=h]),body:not(.nebeneinander) .pc-reihe[data-zeige=i] .pc-fassung:not([data-v=i]),body:not(.nebeneinander) .pc-reihe[data-zeige=j] .pc-fassung:not([data-v=j]){display:none}
 .browser{zoom:var(--pc-zoom,.5);width:1282px;padding:0 1px 1px;border-radius:12px;background:var(--gehaeuse);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 34px 60px -36px rgba(0,0,0,.65)}
 .b-leiste{display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;align-items:center;height:40px;padding:0 14px}
 .b-punkte{display:flex;gap:8px}
@@ -1263,22 +1295,41 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
   /* ---------- G Katalog 3 am PC: Text links, Foto rechts, die Kategorien als fünf Spalten mit Foto ---------- */
   [data-f^=g] .g-kopfbild>.a-hero{grid-column:1;grid-row:1;padding-top:64px}
   [data-f^=g] .g-kopfbild>.a-bild{grid-column:2;grid-row:1}
-  [data-f^=g] .g-gross{font-size:76px;line-height:.9}
+  [data-g] .g-gross{font-size:76px;line-height:.9}
   [data-f^=g] .g-kats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:28px;padding-top:24px}
   [data-f^=g] .g-kat{grid-template-columns:1fr;align-items:start;align-content:start;gap:14px;padding:0;border:0}
   [data-f^=g] .g-kat:hover .g-kat-name{color:var(--knopf)}
   [data-f^=g] .g-kat img{width:100%;height:auto;aspect-ratio:4/5}
   [data-f^=g] .g-kat svg.i{display:none}
   [data-f^=g] .g-kats~.s-knopf{width:auto;margin-top:36px}
-  [data-f^=g] .g-suche{max-width:560px;height:52px;margin-top:28px}
+  [data-g] .g-suche{max-width:560px;height:52px;margin-top:28px}
   [data-f^=g] .a-terminraster>.a-termin-form+.a-abschnitt{padding-top:0}
-  [data-f^=g] .g-alle:hover{filter:brightness(1.15)}
+  [data-g] .g-alle:hover{filter:brightness(1.15)}
 
   /* ---------- H Katalog 2 Dunkel am PC: die eckige Leiste unten in der Mitte, mit Nummer und Beschriftung ---------- */
   [data-f^=h] .f-haupt:hover{background:#FFFFFF}
   [data-f^=h] .s-knopf:hover{filter:brightness(1.08)}
   [data-f^=h] .s-knopf.zweit:hover{background:rgba(236,232,225,.06);filter:none}
   [data-f^=h] :is(.a-reg-zeile,.a-zeile):hover{background:rgba(236,232,225,.035)}
+
+  /* ---------- I Katalog 4 am PC: „Sofa-Termin anfragen“ links neben dem Warenkorb, die Kategorien als fünf Spalten nur mit Namen ---------- */
+  [data-i] .k-rechts{gap:10px}
+  [data-i] .i-termin{min-height:46px;margin-right:4px;padding:0 20px;gap:8px;font-size:15px;font-weight:500}
+  [data-i] .i-termin svg.i{display:block;width:20px;height:20px}
+  [data-i] .i-kurz{display:none}
+  [data-i] .i-lang{display:inline}
+  [data-i] .i-kats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:36px}
+  [data-i] .i-kat{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:156px;padding:22px 24px;border-left:1px solid var(--linie)}
+  [data-i] .i-kat:first-child{padding-left:0;border-left:0}
+  [data-i] .i-kat+.i-kat{border-top:0}
+  [data-i] .i-kat .a-reg-name{font-size:32px;line-height:1}
+  [data-i] .i-kat:hover :is(.a-reg-name,svg.i){color:var(--knopf)}
+  [data-i] .i-kats~.s-knopf{width:auto;margin-top:36px}
+  [data-i] .e-preise button{min-height:0}
+
+  /* ---------- J Katalog 4 Dunkel am PC ---------- */
+  [data-f^=j] :is(.a-reg-zeile,.a-zeile):hover{background:rgba(238,235,229,.035)}
+  [data-f^=j] .f-rund:hover{background:rgba(238,235,229,.1)}
 
   /* ---------- B Galerie am PC: Name in der Mitte, viel Weiß ---------- */
   [data-v=b] :is(.site,.ebene){--pad:72px;--abstand:120px;--h2:44px;--h-liste:30px}
@@ -1421,7 +1472,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 <div class="rahmen">
   <header class="kopf">
     <h1>Designvergleich Website</h1>
-    <p>Acht Entwürfe für die Website, oben am Handy und weiter unten am PC. Alles lässt sich antippen. <b>Neu ist H in der zweiten Reihe: Katalog 2 Dunkel, F im Darkmode und alle Knöpfe eckig.</b> Sag mir einfach einen Buchstaben.</p>
+    <p>Zehn Entwürfe für die Website, oben am Handy und weiter unten am PC. Alles lässt sich antippen. <b>Neu sind I und J in der dritten Reihe: I ist F mit Timons zweitem Feedback, J dasselbe in dunkel.</b> Sag mir einfach einen Buchstaben.</p>
   </header>
 
   <div class="werkzeug">
@@ -1446,6 +1497,8 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
       <option value="f">F Katalog 2 Plus</option>
       <option value="g">G Katalog 3</option>
       <option value="h">H Katalog 2 Dunkel</option>
+      <option value="i">I Katalog 4</option>
+      <option value="j">J Katalog 4 Dunkel</option>
     </select></span>
     <button type="button" class="auswahl-pc" data-zum-pc>Am PC ansehen</button>
   </div>
@@ -1458,10 +1511,12 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
     <button type="button" data-v="e" aria-pressed="false">E<small>Katalog 2</small></button>
     <button type="button" data-v="f" aria-pressed="false">F<small>Katalog 2 Plus</small></button>
     <button type="button" data-v="g" aria-pressed="false">G<small>Katalog 3</small></button>
-    <button type="button" data-v="h" aria-pressed="true">H<small>Katalog 2 Dunkel</small></button>
+    <button type="button" data-v="h" aria-pressed="false">H<small>Katalog 2 Dunkel</small></button>
+    <button type="button" data-v="i" aria-pressed="true">I<small>Katalog 4</small></button>
+    <button type="button" data-v="j" aria-pressed="false">J<small>Katalog 4 Dunkel</small></button>
   </div>
 
-  <main class="reihe" data-zeige="h">
+  <main class="reihe" data-zeige="i">
     <section class="fassung" data-v="d" aria-labelledby="name-d">
       <h2 id="name-d"><b>D</b>Feinschliff</h2>
       <p class="kurz">Eure jetzige Seite: gleicher Aufbau, gleiche Farben, Bennys Schrift. Nur feiner und ohne KI-Look.</p>
@@ -1536,7 +1591,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
     <section class="fassung" data-v="g" aria-labelledby="name-g">
       <h2 id="name-g"><b>G</b><span class="name">Katalog 3<small>Timons Feedback</small></span></h2>
       <p class="kurz">A mit Timons Feedback: oben das Foto und Bennys Satz, keine Zahlen auf der Startseite, ein Suchfeld direkt auf der Gitarrenwand, die Kategorien im Menü zum Aufklappen. Blau vom Sofa statt Rot.</p>
-      <div class="handy"><div class="innen" data-v="a" data-f="g"><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf G im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <div class="handy"><div class="innen" data-v="a" data-f="g" data-g><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf G im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       <ul class="merkmale">
         <li><span>Basis</span><span>Alles aus A: Archivo, Liste oder Raster, Filter an der Seite, Datenblatt, Ankauf &amp; Tausch</span></li>
         <li><span>Start</span><span>Oben das Foto vom Anspielraum, dann „Hochwertige E- und Westerngitarren aus zweiter Hand.“ statt „Komm vorbei. Nimm Platz. Spiel sie an.“ Die Kategorien mit Foto und Marken, ohne Zahlen</span></li>
@@ -1559,6 +1614,33 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
         <li><span>Am PC</span><span>Die Leiste schwebt unten in der Mitte, mit Nummer und Beschriftung</span></li>
       </ul>
     </section>
+
+    <section class="fassung" data-v="i" aria-labelledby="name-i">
+      <h2 id="name-i"><b>I</b><span class="name">Katalog 4<small>F mit Timons zweitem Feedback</small></span></h2>
+      <p class="kurz">F mit Timons zweitem Feedback: keine Leiste unten, „Termin“ oben im Kopf. Start mit Bennys Satz, die Kategorien nur mit Namen. Suche und Menü wie G. Am Handy beginnt der Termin mit dem Formular.</p>
+      <div class="handy"><div class="innen" data-v="a" data-f="i" data-k2 data-g data-i><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf I im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <ul class="merkmale">
+        <li><span>Basis</span><span>Alles aus F: Archivo kräftig, Liste ohne Artikelnummern, Einstieg nach Preis, Termin im schwarzen Kasten</span></li>
+        <li><span>Handy</span><span>Keine Leiste unten, nichts wird aus Versehen angetippt. „Termin“ steht oben im Kopf</span></li>
+        <li><span>Start</span><span>Bennys Satz statt „Komm vorbei.“, die Kategorien nur mit Namen, ohne Zahlen, Marken und Preise</span></li>
+        <li><span>Suche</span><span>Wie G: Suchfeld auf der Gitarrenwand, Kategorien in der Suche, Enter zeigt alles auf der Wand</span></li>
+        <li><span>Menü</span><span>Wie G: die Kategorien klappen mit + auf und wieder zu</span></li>
+        <li><span>Termin</span><span>Am Handy zuerst das Formular, das Foto unten beim Showroom. Die Uhrzeit in einer Reihe wie in G</span></li>
+        <li><span>Am PC</span><span>„Sofa-Termin anfragen“ links neben dem Warenkorb. Die Leiste unten bleibt, eckig, und taucht beim Runterscrollen ab</span></li>
+        <li><span>Knöpfe</span><span>Alle eckig</span></li>
+      </ul>
+    </section>
+
+    <section class="fassung" data-v="j" aria-labelledby="name-j">
+      <h2 id="name-j"><b>J</b><span class="name">Katalog 4 Dunkel<small>I in dunkel, gleiche Farben</small></span></h2>
+      <p class="kurz">Genau wie I, nur dunkel: dunkler Grund, Schrift in Creme. Was in I schwarz ist, ist hier noch dunkler. Dieselben Farben, Rot für den wichtigsten Knopf.</p>
+      <div class="handy"><div class="innen" data-v="a" data-f="j" data-k2 data-g data-i><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf J im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <ul class="merkmale">
+        <li><span>Basis</span><span>Alles wie I, Stück für Stück</span></li>
+        <li><span>Dunkel</span><span>Dunkler Grund, Schrift in Creme. Termin, Benny, Menü und Fußzeile noch dunkler, wie die schwarzen Flächen in I</span></li>
+        <li><span>Farben</span><span>Dieselben wie in I: Rot für den wichtigsten Knopf und für den Ankauf</span></li>
+      </ul>
+    </section>
   </main>
 
   <section class="pc-teil" aria-labelledby="pc-titel">
@@ -1566,7 +1648,17 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
       <h2 id="pc-titel">Am PC</h2>
       <p>Dieselbe Website in einem Fenster wie am Laptop. Es ist keine zweite Seite: Sie merkt, dass mehr Platz da ist, und ordnet sich anders an. Auch hier lässt sich alles anklicken.</p>
     </header>
-    <div class="pc-reihe" data-zeige="h">
+    <div class="pc-reihe" data-zeige="i">
+      <section class="pc-fassung" data-v="i" aria-labelledby="pc-name-i">
+        <h3 id="pc-name-i"><b>I</b><span class="name">Katalog 4 am PC<small>F mit Timons zweitem Feedback</small></span></h3>
+        <p class="pc-kurz">F mit Timons zweitem Feedback: oben Logo, Suche, „Sofa-Termin anfragen“ und Warenkorb. Die Kategorien auf der Startseite nur mit Namen. Nummer, WhatsApp und Sofa-Termin schweben als eckige Leiste unten und tauchen beim Runterscrollen ab.</p>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="i-pc" data-k2 data-g data-i data-blase><div class="screen" tabindex="0" role="region" aria-label="Entwurf I am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      </section>
+      <section class="pc-fassung" data-v="j" aria-labelledby="pc-name-j">
+        <h3 id="pc-name-j"><b>J</b><span class="name">Katalog 4 Dunkel am PC<small>I in dunkel, gleiche Farben</small></span></h3>
+        <p class="pc-kurz">Genau wie I am PC, nur dunkel. Dieselben Farben, Rot für den wichtigsten Knopf.</p>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="j-pc" data-k2 data-g data-i data-blase><div class="screen" tabindex="0" role="region" aria-label="Entwurf J am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      </section>
       <section class="pc-fassung" data-v="h" aria-labelledby="pc-name-h">
         <h3 id="pc-name-h"><b>H</b><span class="name">Katalog 2 Dunkel am PC<small>Simons Wunsch: F im Darkmode, alles eckig</small></span></h3>
         <p class="pc-kurz">F im Darkmode: oben Logo, Suche und Warenkorb, darunter die Kategorien, alles auf fast Schwarz. Nummer, WhatsApp und Sofa-Termin schweben als eckige Leiste unten in der Mitte und tauchen beim Runterscrollen ab.</p>
@@ -1575,7 +1667,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
       <section class="pc-fassung" data-v="g" aria-labelledby="pc-name-g">
         <h3 id="pc-name-g"><b>G</b><span class="name">Katalog 3 am PC<small>Timons Feedback</small></span></h3>
         <p class="pc-kurz">Wie A: oben das große Suchfeld, auf der Gitarrenwand Kategorie, Filter und Sortieren links. Neu: Text links und Foto rechts mit Bennys Satz, die Kategorien als fünf Spalten mit Foto, keine Zahlen im Kopf, ein Suchfeld über der Liste, Blau statt Rot.</p>
-        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="g-pc"><div class="screen" tabindex="0" role="region" aria-label="Entwurf G am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="g-pc" data-g><div class="screen" tabindex="0" role="region" aria-label="Entwurf G am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       </section>
       <section class="pc-fassung" data-v="f" aria-labelledby="pc-name-f">
         <h3 id="pc-name-f"><b>F</b><span class="name">Katalog 2 Plus am PC<small>Simons Erweiterung von Jonas’ Feedback</small></span></h3>
@@ -1612,7 +1704,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 
   <footer class="fuss">
     <p>Zum Antippen: Startseite, Menü, Gitarrenwand mit Kategorien (11 echte Instrumente aus dem Shop als Beispiel), die Seite einer Gitarre, Warenkorb, Showroom &amp; Termin (ohne „Bereitlegen“, dafür mit einer Notiz, wie Benny es möchte), Über uns und Ankauf &amp; Tausch. Anrufen, WhatsApp und Kasse sind nur angedeutet.</p>
-    <p>D ist eure Seite, wie sie heute im Shop steht, Stück für Stück aufgeräumt. A ist ganz neu gedacht und kann alles, was der Shop kann: Suche mit Treffern beim Tippen, Filter und Sortieren, „Kürzlich verkauft“, das Formular „Gitarre bewerten lassen“ und häufige Fragen. Die Zahlen im Register von A sind echt, Stand 02.12.2026. E ist A mit Jonas’ Feedback, F ist Simons Erweiterung davon mit der Blase statt der Leiste. G ist A mit Timons Feedback. H ist F im Darkmode, alle Knöpfe eckig. „Am PC“ stehen H, G, F und E deshalb ganz oben.</p>
+    <p>D ist eure Seite, wie sie heute im Shop steht, Stück für Stück aufgeräumt. A ist ganz neu gedacht und kann alles, was der Shop kann: Suche mit Treffern beim Tippen, Filter und Sortieren, „Kürzlich verkauft“, das Formular „Gitarre bewerten lassen“ und häufige Fragen. Die Zahlen im Register von A sind echt, Stand 02.12.2026. E ist A mit Jonas’ Feedback, F ist Simons Erweiterung davon mit der Blase statt der Leiste. G ist A mit Timons Feedback. H ist F im Darkmode, alle Knöpfe eckig. I ist F mit Timons zweitem Feedback, J ist I in dunkel. „Am PC“ stehen I, J, H, G, F und E deshalb ganz oben.</p>
     <p>Handy und PC sind dieselbe Website. Shopify zeigt allen dasselbe Theme, es ordnet sich je nach Breite des Bildschirms an. Darum ändert sich am PC nur der Aufbau, Farben, Schriften und Texte bleiben gleich.</p>
     <p>Mischen geht auch, z. B. „D, aber die Kategorien von C“. Fotos und Texte kommen aus dem Shop, Bennys Beschreibungen wörtlich. Was Claude vorgeschlagen hat, trägt auf der Website „(-Simon)“, hier nicht. Wird eine neue Schrift gewählt, sieht Benny sie vorher, denn Zilla Slab hat er ausgesucht. Stand 03.12.2026.</p>
   </footer>
@@ -1748,18 +1840,22 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   const PREISE = [{ id: 'unter1500', text: 'unter 1.500 €', von: 0, bis: 1500 }, { id: 'bis3000', text: '1.500 bis 3.000 €', von: 1500, bis: 3000 }, { id: 'bis6000', text: '3.000 bis 6.000 €', von: 3000, bis: 6000 }, { id: 'ab6000', text: 'ab 6.000 €', von: 6000, bis: Infinity }];
   const SORTEN = [['empfohlen', 'Empfohlen'], ['preis-auf', 'Preis aufsteigend'], ['preis-ab', 'Preis absteigend'], ['jahr', 'Baujahr, neueste zuerst']];
   const ohneFilter = () => ({ marken: [], preis: '', zustand: '' });
-  const FASSUNGEN = ['d', 'a', 'b', 'c', 'e', 'f', 'g', 'h'];
+  const FASSUNGEN = ['d', 'a', 'b', 'c', 'e', 'f', 'g', 'h', 'i', 'j'];
   /* Jeder Entwurf zweimal: als Handy (d) und als PC-Fenster (d-pc). Beide zeigen dieselbe Seite, die Breite des Fensters entscheidet über den Aufbau */
   const RAHMEN = [...FASSUNGEN, ...FASSUNGEN.map((v) => v + '-pc')];
   /* E ist der Katalog mit Jonas’ Feedback (S42): Er nutzt alles von A und ändert nur, was istE() abfragt.
      G Katalog 3 ist A mit Timons Feedback und ändert nur, was istG() abfragt */
-  const fassung = (v) => ('efgh'.includes(v[0]) ? 'a' : v[0]);
+  const fassung = (v) => ('efghij'.includes(v[0]) ? 'a' : v[0]);
   /* F Katalog 2 Plus ist E mit der Blase statt der Leiste unten. istE() gilt deshalb für E und F.
      H Katalog 2 Dunkel ist F im Darkmode mit eckiger Leiste: Es ändert nur Farben und Formen, istE() und istF() gelten auch für H */
-  const istE = (v) => 'efh'.includes(v[0]);
-  const istF = (v) => 'fh'.includes(v[0]);
+  const istE = (v) => 'efhij'.includes(v[0]);
+  /* I Katalog 4 ist F mit Timons zweitem Feedback, J dasselbe dunkel. Die Blase gibt es dort nur am PC, deshalb gilt istF() für I und J nur am PC.
+     Suche und Menü nehmen sie von G: mitG() gilt für G, I und J */
+  const istI = (v) => 'ij'.includes(v[0]);
+  const istF = (v) => 'fh'.includes(v[0]) || (istI(v) && v.endsWith('-pc'));
   const istG = (v) => v[0] === 'g';
-  const aSuchtext = (v) => (istE(v) ? 'Marke, Modell oder Baujahr' : istG(v) ? 'Marke, Modell oder Kategorie' : 'Marke, Modell oder GC-Nummer');
+  const mitG = (v) => 'gij'.includes(v[0]);
+  const aSuchtext = (v) => (mitG(v) ? 'Marke, Modell oder Kategorie' : istE(v) ? 'Marke, Modell oder Baujahr' : 'Marke, Modell oder GC-Nummer');
   const amPC = (v) => v.endsWith('-pc');
   const zustand = Object.fromEntries(RAHMEN.map((v) => [v, { seite: 'start', id: 'es335', kat: 'alle', menue: false, suche: false, blatt: false, notiz: '', ansicht: 'liste', sort: 'empfohlen', filter: ohneFilter(), korb: [], q: '' }]));
   const schirme = {}, ebenen = {}, toasts = {}, adressen = {};
@@ -1790,6 +1886,8 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
       ? '<button class="k-wort" data-geh="menue">Menü</button>'
       : `<button class="k-icon" data-geh="menue" aria-label="Menü öffnen">${ic('menue')}</button>`;
     const marke = `<button class="k-marke" data-geh="start" aria-label="Zur Startseite"><i class="s-punkt"></i>Benny's Guitar Corner</button>`;
+    /* I: „Termin“ steht im Kopf links neben Suche und Warenkorb, am PC als „Sofa-Termin anfragen“ direkt links neben dem Warenkorb (Timons Feedback) */
+    if (istI(v)) return `<header class="s-kopf">${aMarke()}<button class="a-pc-suche" data-geh="suche">${ic('suche')}<span>${aSuchtext(v)}</span></button><span class="k-rechts"><button class="s-knopf i-termin" data-geh="termin">${ic('sofa')}<span class="i-kurz">Termin</span><span class="i-lang">Sofa-Termin anfragen</span></button><button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}${menue}</span>${aPcNav(v)}</header>`;
     if (fassung(v) === 'a') return `<header class="s-kopf">${aMarke()}<button class="a-pc-suche" data-geh="suche">${ic('suche')}<span>${aSuchtext(v)}</span></button><span class="k-rechts"><button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}${menue}<button class="s-knopf a-pc-termin" data-geh="termin">Sofa-Termin anfragen</button></span>${aPcNav(v)}</header>`;
     if (fassung(v) === 'd') return `<header class="s-kopf">${menue}${marke}${pcNav(v)}<span class="k-rechts"><button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}<button class="s-knopf d-pc-termin" data-geh="termin">Sofa-Termin anfragen</button></span></header>`;
     if (fassung(v) === 'b') return `<header class="s-kopf">${menue}${pcNav(v, MENUE.slice(0, 2), ' b-nav-l')}${marke}<span class="b-rechts">${pcNav(v, MENUE.slice(2), ' b-nav-r', 'Showroom')}${korb}</span></header>`;
@@ -1818,7 +1916,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   function leiste(v) {
     if (fassung(v) === 'b') return '';
     if (fassung(v) === 'd') return `<nav class="s-leiste"><button data-geh="hinweis:anrufen">${ic('tel')}<span>Anrufen</span></button><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button class="d-leiste-termin" data-geh="termin">Sofa-Termin</button></nav>`;
-    if (istF(v)) return '';
+    if (istF(v) || istI(v)) return '';
     if (istE(v)) return eLeiste();
     if (fassung(v) === 'a') return `<nav class="s-leiste"><button data-geh="hinweis:anrufen">${ic('tel')}<span>Anrufen</span></button><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button class="a-leiste-termin" data-geh="termin">Sofa-Termin</button></nav>`;
     return `<nav class="s-leiste"><button data-geh="hinweis:wa">${ic('wa')}<span>Auf WhatsApp schreiben</span></button><button data-geh="termin">${ic('sofa')}<span>Sofa-Termin anfragen</span></button></nav>`;
@@ -2055,6 +2153,13 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   }
 
   /* E: das Register ohne Preisstriche, dafür die Preisspanne. Darunter der Einstieg nach Preis, gezählt über alle Instrumente und Verstärker im Shop */
+  /* I: die Kategorien nur mit Namen, „Nach Preis“ ohne Anzahl */
+  function iRegister() {
+    const zeilen = KATEGORIEN.map((k) => `<button class="i-kat" data-geh="kat:${k.id}"><span class="a-reg-name">${esc(k.name)}</span>${ic('pfeil')}</button>`).join('');
+    const stufen = PREISE.map((p) => `<button data-geh="preis:${p.id}"><span class="e-preis-text">${p.text}</span></button>`).join('');
+    return `<div class="i-kats">${zeilen}</div><h3 class="e-preise-kopf">Nach Preis</h3><div class="e-preise">${stufen}</div>`;
+  }
+
   function eRegister() {
     const zeilen = KATEGORIEN.map((k) => {
       const b = BESTAND[k.id];
@@ -2077,12 +2182,19 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   function aStart(v) {
     const hl = HIGHLIGHTS.map((id) => nach[id]);
     const e = istE(v);
+    const i = istI(v);
     const sofa = e ? ic('sofa') : '';
-    const wand = e ? `<p class="a-satz">${INSTRUMENTE} Instrumente und ${kat('verstaerker').zahl} Verstärker.</p>${eRegister()}` : `<p class="a-satz">${INSTRUMENTE} Instrumente und ${kat('verstaerker').zahl} Verstärker. Jeder Strich ist eines davon, nach Preis.</p>${aRegister()}`;
-    return `<div class="a-kopfbild"><section class="a-hero"><p class="a-dach">Gebrauchte E- und Westerngitarren, Showroom in Lage</p><h1 class="a-gross">${T.titel.replace(/\. /g, '. <br>')}</h1><p class="a-satz">${T.satz}</p><div class="a-zeile-knoepfe"><button class="s-knopf" data-geh="termin">${sofa}Sofa-Termin anfragen</button><button class="s-link" data-geh="wand">Zur Gitarrenwand</button></div></section>
+    /* I: oben Bennys Satz (D-090) wie in G. Die Gitarrenwand nur mit den Namen der Kategorien, ohne Zahlen, Marken und Preise (Timons Feedback) */
+    const [satz1, satz2] = T.satz.split(/(?<=\.) /);
+    const hero = i
+      ? `<p class="a-dach">${T.ort}</p><h1 class="a-gross g-gross">${satz1}</h1><p class="a-satz">${satz2}</p>`
+      : `<p class="a-dach">Gebrauchte E- und Westerngitarren, Showroom in Lage</p><h1 class="a-gross">${T.titel.replace(/\. /g, '. <br>')}</h1><p class="a-satz">${T.satz}</p>`;
+    const wandKopf = i ? '<h2 class="s-h2">Die Gitarrenwand</h2>' : `<div class="a-kopfzeile"><h2 class="s-h2">Die Gitarrenwand</h2><span class="a-stand">${GESAMT} im Shop</span></div>`;
+    const wand = i ? iRegister() : e ? `<p class="a-satz">${INSTRUMENTE} Instrumente und ${kat('verstaerker').zahl} Verstärker.</p>${eRegister()}` : `<p class="a-satz">${INSTRUMENTE} Instrumente und ${kat('verstaerker').zahl} Verstärker. Jeder Strich ist eines davon, nach Preis.</p>${aRegister()}`;
+    return `<div class="a-kopfbild"><section class="a-hero">${hero}<div class="a-zeile-knoepfe"><button class="s-knopf" data-geh="termin">${sofa}Sofa-Termin anfragen</button><button class="s-link" data-geh="wand">Zur Gitarrenwand</button></div></section>
       <figure class="a-bild"><img src="bilder/sofa.jpg" alt="Der Anspielraum im Showroom: blaues Sofa vor der Wand mit E-Gitarren"><figcaption><span>Der Anspielraum im Showroom</span><span>Elisabethstraße 9, Lage</span></figcaption></figure></div>
       <section class="a-abschnitt"><div class="a-kopfzeile"><h2 class="s-h2">Bennys Highlights</h2><button class="s-mehr" data-geh="wand">Alle ansehen</button></div><div class="s-reihe">${hl.map((g) => karte(v, g)).join('')}</div></section>
-      <section class="a-abschnitt"><div class="a-kopfzeile"><h2 class="s-h2">Die Gitarrenwand</h2><span class="a-stand">${GESAMT} im Shop</span></div>${wand}<button class="s-knopf zweit breit" data-geh="wand">Alle ${GESAMT} ansehen</button></section>
+      <section class="a-abschnitt">${wandKopf}${wand}<button class="s-knopf zweit breit" data-geh="wand">${i ? 'Zur Gitarrenwand' : `Alle ${GESAMT} ansehen`}</button></section>
       ${aStartSchluss(sofa)}`;
   }
   const aStartSchluss = (sofa) => `<section class="a-dunkel a-benny"><div class="pc-l"><img src="${LOGO}" alt="Logo von Benny's Guitar Corner"><h2 class="s-h2">Hi, ich bin Benny.</h2></div><div class="pc-r"><p>${T.benny1a} ${T.benny1b}</p><p class="a-zitat">${T.benny7}</p><button class="s-link" data-geh="ueber">Mehr über uns</button></div></section>
@@ -2116,8 +2228,8 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const ansicht = (id, name) => `<button class="${z.ansicht === id ? 'an' : ''}" data-geh="a-ansicht:${id}" aria-label="${name}" aria-pressed="${z.ansicht === id}">${ic(id)}</button>`;
     const werkzeug = `<div class="a-werkzeug"><button class="a-filterknopf" data-geh="a-blatt:auf">Filter und Sortieren${aktiv ? `<b>${aktiv}</b>` : ''}</button><span class="a-ansicht" role="group" aria-label="Ansicht">${ansicht('liste', 'Als Liste')}${ansicht('raster', 'Als Raster')}</span></div><p class="a-anzahl"><span>${anzahl(liste.length)}</span><span>${SORTEN.find((s) => s[0] === z.sort)[1]}</span></p>`;
     /* G: das Suchfeld steht wie in D direkt auf der Gitarrenwand. Tippen ändert nur die Liste darunter (Timons Feedback) */
-    const suche = istG(v) ? `<label class="g-suche">${ic('suche')}<input type="search" data-g-suche value="${esc(z.q)}" placeholder="Marke, Modell oder Kategorie" aria-label="Gitarrenwand durchsuchen" autocomplete="off" enterkeyhint="search"></label>` : '';
-    const ergebnis = istG(v) ? `<div class="g-ergebnis" data-g-ergebnis>${aWandInhalt(v)}</div>` : aWandInhalt(v);
+    const suche = mitG(v) ? `<label class="g-suche">${ic('suche')}<input type="search" data-g-suche value="${esc(z.q)}" placeholder="Marke, Modell oder Kategorie" aria-label="Gitarrenwand durchsuchen" autocomplete="off" enterkeyhint="search"></label>` : '';
+    const ergebnis = mitG(v) ? `<div class="g-ergebnis" data-g-ergebnis>${aWandInhalt(v)}</div>` : aWandInhalt(v);
     return `${kopfzeile}${suche}${aRegisterTabs(z.kat)}<div class="a-wand-pc"><aside class="a-seitenleiste" aria-label="Kategorie, Filter und Sortieren">${aSeitenleiste(v, aktiv)}</aside><div class="a-wand-inhalt">${werkzeug}${ergebnis}</div></div>`;
   }
 
@@ -2150,7 +2262,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   function aPcNav(v) {
     const z = zustand[v];
     const aufWand = z.seite === 'wand';
-    const kats = [['alle', 'Gitarrenwand', GESAMT], ...KATEGORIEN.map((k) => [k.id, k.kurz || k.name, k.zahl])].map(([id, name, n]) => `<button class="${aufWand && z.kat === id ? 'an' : ''}" data-geh="kat:${id}"${aufWand && z.kat === id ? ' aria-current="page"' : ''}>${esc(name)}${istG(v) ? '' : `<sup>${n}</sup>`}</button>`).join('');
+    const kats = [['alle', 'Gitarrenwand', GESAMT], ...KATEGORIEN.map((k) => [k.id, k.kurz || k.name, k.zahl])].map(([id, name, n]) => `<button class="${aufWand && z.kat === id ? 'an' : ''}" data-geh="kat:${id}"${aufWand && z.kat === id ? ' aria-current="page"' : ''}>${esc(name)}${mitG(v) ? '' : `<sup>${n}</sup>`}</button>`).join('');
     const dienst = MENUE.slice(1).map(([g, t]) => `<button class="a-pc-dienst${z.seite === g ? ' an' : ''}" data-geh="${g}"${z.seite === g ? ' aria-current="page"' : ''}>${esc(t)}</button>`).join('');
     return `<nav class="a-pc-nav" aria-label="Hauptmenü">${kats}<span class="a-pc-luecke"></span>${dienst}</nav>`;
   }
@@ -2178,7 +2290,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
       <section class="a-abschnitt"><h2 class="a-h3">Versand und Abholung</h2><dl class="a-tabelle"><div><dt>Deutschland</dt><dd>20 €</dd></div><div><dt>EU</dt><dd>70 €</dd></div><div><dt>Weltweit</dt><dd>250 €</dd></div><div><dt>Abholen in Lage</dt><dd>kostenlos</dd></div></dl><p class="a-klein">Versand mit DHL.</p><button class="s-link a-tausch" data-geh="ankauf">Alte Gitarre in Zahlung geben?</button></section></div></div>
       <section class="a-abschnitt"><h2 class="a-h3">Daneben an der Wand</h2><div class="a-liste">${daneben.map(aZeile).join('')}</div></section>
       <div style="height:32px"></div>
-      ${istF(v) ? '' : e ? `<div class="kaufleiste e-kaufleiste"><button class="e-kl-anspielen" data-geh="anspielen:${g.id}">${ic('sofa')}<span>Anspielen</span></button>${korbKnopf(' e-kl-korb')}</div>` : `<div class="kaufleiste a-kaufleiste"><span class="a-kl-preis"><small>${g.sku}</small>${euro(g.preis)}</span>${korbKnopf('')}</div>`}`;
+      ${istF(v) || istI(v) ? '' : e ? `<div class="kaufleiste e-kaufleiste"><button class="e-kl-anspielen" data-geh="anspielen:${g.id}">${ic('sofa')}<span>Anspielen</span></button>${korbKnopf(' e-kl-korb')}</div>` : `<div class="kaufleiste a-kaufleiste"><span class="a-kl-preis"><small>${g.sku}</small>${euro(g.preis)}</span>${korbKnopf('')}</div>`}`;
   }
 
   function aKorb(v) {
@@ -2203,11 +2315,14 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const e = istE(v);
     const notiz = g ? esc(e ? `Anspielen: ${g.titel}` : `Anspielen: ${g.titel} (${g.sku})`) : '';
     /* E: Tag, Uhrzeit und Getränk als einzelne, gleich große Kästen wie in D */
-    const wahl = e ? ['e-tage', 'e-wahl zwei', 'e-wahl'] : ['a-tage', 'a-segment', 'a-segment'];
+    /* I: die Uhrzeit in einer Reihe wie in G (Timons Feedback) */
+    const wahl = e ? ['e-tage', istI(v) ? 'e-wahl vier' : 'e-wahl zwei', 'e-wahl'] : ['a-tage', 'a-segment', 'a-segment'];
     /* G: das Foto steht nicht über dem Formular, sondern unten beim Showroom wie in D (Timons Feedback) */
+    /* I: am Handy beginnt die Seite mit dem Formular, das Foto steht unten. Am PC bleibt es oben (Timons Feedback) */
+    const fotoUnten = istG(v) || (istI(v) && !amPC(v));
     const foto = (stil) => `<figure class="a-bild"${stil}><img src="bilder/sofa.jpg" alt="Der Anspielraum im Showroom: blaues Sofa vor der Wand mit E-Gitarren"><figcaption><span>Der Anspielraum</span><span>Elisabethstraße 9, Lage</span></figcaption></figure>`;
     return `<div class="a-seitenkopf"><h1 class="s-h1">Dein Platz auf dem Sofa.</h1><p class="a-satz">Anspielen im Showroom nach kurzer Terminvereinbarung.</p></div>
-      <div class="a-terminraster">${istG(v) ? '' : foto(' style="margin-top:24px"')}
+      <div class="a-terminraster">${fotoUnten ? '' : foto(' style="margin-top:24px"')}
       <section class="a-abschnitt a-termin-form${e ? ' a-dunkel e-form' : ''}"><h2 class="s-h2">Termin anfragen</h2>
         <form class="formular" data-formular>
           <fieldset><legend>Tag</legend><div class="chips ${wahl[0]}">${tage.join('')}</div></fieldset>
@@ -2221,7 +2336,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
         </form></section>
       <section class="a-abschnitt"><h2 class="s-h2">So läuft dein Besuch</h2><dl class="a-ablauf"><div><dt>Vorher</dt><dd>Du schickst die Anfrage, Benny bestätigt dir den Termin per WhatsApp.</dd></div><div><dt>Vor Ort</dt><dd>Bei einem Kaffee oder etwas Kühlem spielen, vergleichen, Fragen stellen. In Ruhe, ohne Zeitdruck.</dd></div><div><dt>Danach</dt><dd>Kaufen, tauschen oder einfach wiederkommen.</dd></div></dl></section>
       <section class="a-abschnitt"><h2 class="s-h2">Lieber direkt?</h2><div class="a-knoepfe"><button class="s-knopf zweit breit" data-geh="hinweis:wa">${ic('wa')}Auf WhatsApp schreiben</button><button class="s-knopf zweit breit" data-geh="hinweis:anrufen">${ic('tel')}Anrufen</button></div></section>
-      <section class="a-abschnitt"><h2 class="s-h2">Showroom</h2>${istG(v) ? foto('') : ''}${aShowroom()}</section></div>`;
+      <section class="a-abschnitt"><h2 class="s-h2">Showroom</h2>${fotoUnten ? foto('') : ''}${aShowroom()}</section></div>`;
   }
 
   function aUeber(v) {
@@ -2260,7 +2375,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const kats = KATEGORIEN.map((k) => `<button data-geh="kat:${k.id}"><span>${esc(k.name)}</span><span>${k.zahl}</span></button>`).join('');
     const haupt = MENUE.slice(1).map(([g, t]) => `<button class="a-m-haupt" data-geh="${g}">${esc(t)}</button>`).join('');
     /* G: die Kategorien stecken unter der Gitarrenwand und klappen mit + auf und wieder zu (Timons Feedback) */
-    const wand = istG(v)
+    const wand = mitG(v)
       ? `<div class="g-m-wand"><button class="a-m-haupt" data-geh="wand">Gitarrenwand</button><button class="g-m-auf" data-aufklappen aria-expanded="false" aria-controls="g-m-kats-${v}" aria-label="Kategorien zeigen"><i aria-hidden="true"></i></button></div><div class="a-m-kats" id="g-m-kats-${v}" hidden>${kats}<button data-geh="verkauft"><span>Kürzlich verkauft</span></button></div>`
       : `<button class="a-m-haupt" data-geh="wand">Gitarrenwand<span class="a-m-zahl">${GESAMT}</span></button><div class="a-m-kats">${kats}<button data-geh="verkauft"><span>Kürzlich verkauft</span></button></div>`;
     return `<div class="m-panel" role="dialog" aria-label="Menü"><div class="m-kopf">${aMarke()}<button class="m-zu" data-geh="zu" aria-label="Menü schließen">${ic('zu')}</button></div>
@@ -2273,7 +2388,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
      G sucht auch nach Kategorien und zeigt alle Treffer auf der Gitarrenwand (Knopf oder Enter) */
   function aTreffer(q, v) {
     const e = istE(v);
-    const g = istG(v);
+    const g = mitG(v);
     const katZeilen = (liste) => `<div class="a-marken">${liste.map((k) => `<button data-geh="kat:${k.id}"><span>${esc(k.name)}</span><span>${k.zahl}</span></button>`).join('')}</div>`;
     if (!q) return `${g ? `<p class="a-zwischen">Kategorien</p>${katZeilen(KATEGORIEN)}` : ''}<p class="a-zwischen">Marken im Shop</p><div class="a-marken">${MARKEN_OBEN.map(([m, n]) => `<button data-a-wort="${esc(m)}"><span>${esc(m)}</span><span>${n}</span></button>`).join('')}</div><p class="a-hinweis">Und ${Object.keys(MARKEN).length - MARKEN_OBEN.length} weitere.${e ? '' : ' Die Artikelnummer geht auch, z. B. GC-0066.'}</p>`;
     const treffer = WAND.map((id) => nach[id]).filter((x) => (g ? gPasst(x, q) : suchtext(x).includes(q)));
@@ -2360,7 +2475,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const pos = s.scrollTop;
     /* Auf der Seite einer Gitarre steht am Handy unten die Kaufleiste statt Fuß und Leiste. Am PC kommt der Fuß wieder dazu */
     /* In E bleibt am PC auch bei einer Gitarre die Leiste stehen */
-    const unten = z.seite === 'gitarre' ? fuss(v).replace('class="s-fuss"', 'class="s-fuss nur-pc-fuss"') + (istE(v) && !istF(v) ? eLeiste(' e-nur-pc') : '') : fuss(v) + leiste(v);
+    const unten = z.seite === 'gitarre' ? fuss(v).replace('class="s-fuss"', 'class="s-fuss nur-pc-fuss"') + (istE(v) && !istF(v) && !istI(v) ? eLeiste(' e-nur-pc') : '') : fuss(v) + leiste(v);
     s.innerHTML = mitBildern(`<div class="site">${kopf(v)}<main class="s-main">${SEITEN[z.seite](v)}</main>${unten}</div>`);
     const blatt = ebenen[v].querySelector('.a-blatt-inhalt');
     const blattPos = blatt ? blatt.scrollTop : 0;
@@ -2478,7 +2593,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     innen.addEventListener('submit', (e) => { e.preventDefault(); geh(v, 'hinweis:anfrage'); });
     /* G: Enter in der Suche zeigt alle Treffer auf der Gitarrenwand. Im Suchfeld der Gitarrenwand schließt Enter nur die Tastatur */
     innen.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' || !istG(v)) return;
+      if (e.key !== 'Enter' || !mitG(v)) return;
       const feld = e.target.closest('[data-a-suche], [data-g-suche]');
       if (!feld) return;
       e.preventDefault();
@@ -2526,7 +2641,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   const umschalter = [...document.querySelectorAll('.umschalter button')];
   const auswahl = document.getElementById('auswahl');
   const zeige = (v) => {
-    if (!/^[a-h]$/.test(v)) v = 'h';
+    if (!/^[a-j]$/.test(v)) v = 'i';
     reihe.dataset.zeige = v;
     pcReihe.dataset.zeige = v;
     umschalter.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.v === v)));
@@ -2548,7 +2663,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   function passe() {
     const setze = (z) => wurzel.style.setProperty('--zoom', String(z));
     const koerper = document.body;
-    /* Vier Handys je Reihe, E, F, G und H stehen in der zweiten */
+    /* Vier Handys je Reihe, E, F, G und H stehen in der zweiten, I und J in der dritten */
     const n = 4;
     if (innerWidth < 600) { koerper.classList.remove('nebeneinander'); setze(1); return; }
     koerper.classList.add('nebeneinander');
