@@ -738,7 +738,9 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-i] .e-preise button{min-height:58px;align-content:center}
 [data-i] .e-wahl.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 [data-i] .e-wahl.vier .chip{padding:0 2px!important;font-size:13px!important}
-[data-i] .f-blase,[data-i] .f-blase button{border-radius:0}
+/* Die Blase unten bleibt halbrund wie in F, die Knöpfe darin eckig. Mehr Rand links und rechts, damit die eckigen Knöpfe nicht über die Rundung ragen */
+[data-i] .f-blase button{border-radius:0}
+[data-i][data-blase] .f-blase{padding:6px 18px}
 
 /* J Katalog 4 Dunkel: I im Darkmode, sonst alles gleich, auch die Farben: Rot für den wichtigsten Knopf und den Ankauf.
    Dunkler Grund, Schrift in Creme. Was in I schwarz ist (Termin, Benny, Menü, Fuß), ist hier noch dunkler.
