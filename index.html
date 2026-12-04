@@ -720,13 +720,9 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-f^=h] .f-zweit{box-shadow:inset 0 0 0 1px rgba(236,232,225,.32)}
 [data-f^=h] .f-blase button:focus-visible{outline-color:#ECE8E1}
 
-/* I Katalog 4: F mit Timons zweitem Feedback (S42). Das Fenster trägt data-v="a", data-k2, data-g und data-i, am PC dazu data-blase.
-   Am Handy keine Leiste unten, „Termin“ steht oben im Kopf. Am PC bleibt die Leiste, jetzt eckig.
+/* I Katalog 4: F mit Timons zweitem Feedback (S42). Das Fenster trägt data-v="a", data-k2, data-g und data-i, am Handy dazu data-blase.
+   Am Handy die runde Leiste aus F unten (Simons Wunsch), der Kopf wie in F. Am PC keine Leiste, „Sofa-Termin anfragen“ steht oben links neben dem Warenkorb.
    Start mit Bennys Satz und den Kategorien nur mit Namen. Suche und Menü wie G, Uhrzeit in einer Reihe. Alle Knöpfe eckig. Gilt über data-i auch für J */
-[data-i] .k-rechts{gap:0}
-[data-i] .a-marke b{white-space:nowrap}
-[data-i] .i-termin{min-height:36px;margin-right:4px;padding:0 11px;font-size:14px;font-weight:600}
-[data-i] .i-termin svg.i,[data-i] .i-lang{display:none}
 [data-i] .k-zahl{border-radius:0}
 [data-i] .i-kats{margin-top:18px;border-top:2px solid var(--tinte);border-bottom:2px solid var(--tinte)}
 [data-i] .i-kat{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:17px 0 16px;text-align:left}
@@ -738,7 +734,7 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-i] .e-preise button{min-height:58px;align-content:center}
 [data-i] .e-wahl.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 [data-i] .e-wahl.vier .chip{padding:0 2px!important;font-size:13px!important}
-/* Die Leiste unten am PC ist genau wie in F: halbrund, die Knöpfe darin auch rund. Alle anderen Knöpfe bleiben eckig */
+/* Die Leiste unten am Handy ist genau wie in F: rund, die Knöpfe darin auch rund. Alle anderen Knöpfe bleiben eckig */
 
 /* J Katalog 4 Dunkel: I im Darkmode, sonst alles gleich, auch die Farben: Rot für den wichtigsten Knopf und den Ankauf.
    Dunkler Grund, Schrift in Creme. Was in I schwarz ist (Termin, Benny, Menü, Fuß), ist hier noch dunkler.
@@ -1315,9 +1311,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
   /* ---------- I Katalog 4 am PC: „Sofa-Termin anfragen“ links neben dem Warenkorb, die Kategorien als fünf Spalten nur mit Namen ---------- */
   [data-i] .k-rechts{gap:10px}
   [data-i] .i-termin{min-height:46px;margin-right:4px;padding:0 20px;gap:8px;font-size:15px;font-weight:500}
-  [data-i] .i-termin svg.i{display:block;width:20px;height:20px}
-  [data-i] .i-kurz{display:none}
-  [data-i] .i-lang{display:inline}
+  [data-i] .i-termin svg.i{width:20px;height:20px}
   [data-i] .i-kats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:36px}
   [data-i] .i-kat{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:156px;padding:22px 24px;border-left:1px solid var(--linie)}
   [data-i] .i-kat:first-child{padding-left:0;border-left:0}
@@ -1617,24 +1611,24 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 
     <section class="fassung" data-v="i" aria-labelledby="name-i">
       <h2 id="name-i"><b>I</b><span class="name">Katalog 4<small>F mit Timons zweitem Feedback</small></span></h2>
-      <p class="kurz">F mit Timons zweitem Feedback: keine Leiste unten, „Termin“ oben im Kopf. Start mit Bennys Satz, die Kategorien nur mit Namen. Suche und Menü wie G. Am Handy beginnt der Termin mit dem Formular.</p>
-      <div class="handy"><div class="innen" data-v="a" data-f="i" data-k2 data-g data-i><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf I im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <p class="kurz">F mit Timons zweitem Feedback: unten die runde Leiste aus F. Start mit Bennys Satz, die Kategorien nur mit Namen. Suche und Menü wie G. Am Handy beginnt der Termin mit dem Formular.</p>
+      <div class="handy"><div class="innen" data-v="a" data-f="i" data-k2 data-g data-i data-blase><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf I im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       <ul class="merkmale">
         <li><span>Basis</span><span>Alles aus F: Archivo kräftig, Liste ohne Artikelnummern, Einstieg nach Preis, Termin im schwarzen Kasten</span></li>
-        <li><span>Handy</span><span>Keine Leiste unten, nichts wird aus Versehen angetippt. „Termin“ steht oben im Kopf</span></li>
+        <li><span>Handy</span><span>Unten die runde Leiste aus F: Anrufen, WhatsApp und rot „Sofa-Termin anfragen“, bei einer Gitarre Anspielen und Warenkorb. Runterscrollen: weg. Hochscrollen: wieder da</span></li>
         <li><span>Start</span><span>Bennys Satz statt „Komm vorbei.“, die Kategorien nur mit Namen, ohne Zahlen, Marken und Preise</span></li>
         <li><span>Suche</span><span>Wie G: Suchfeld auf der Gitarrenwand, Kategorien in der Suche, Enter zeigt alles auf der Wand</span></li>
         <li><span>Menü</span><span>Wie G: die Kategorien klappen mit + auf und wieder zu</span></li>
         <li><span>Termin</span><span>Am Handy zuerst das Formular, das Foto unten beim Showroom. Die Uhrzeit in einer Reihe wie in G</span></li>
-        <li><span>Am PC</span><span>„Sofa-Termin anfragen“ links neben dem Warenkorb. Die Leiste unten bleibt genau wie in F, rund mit runden Knöpfen, und taucht beim Runterscrollen ab</span></li>
-        <li><span>Knöpfe</span><span>Alle eckig, nur die Leiste unten am PC ist rund wie in F</span></li>
+        <li><span>Am PC</span><span>Keine Leiste unten. „Sofa-Termin anfragen“ steht oben links neben dem Warenkorb</span></li>
+        <li><span>Knöpfe</span><span>Alle eckig, nur die Leiste unten am Handy ist rund wie in F</span></li>
       </ul>
     </section>
 
     <section class="fassung" data-v="j" aria-labelledby="name-j">
       <h2 id="name-j"><b>J</b><span class="name">Katalog 4 Dunkel<small>I in dunkel, gleiche Farben</small></span></h2>
       <p class="kurz">Genau wie I, nur dunkel: dunkler Grund, Schrift in Creme. Was in I schwarz ist, ist hier noch dunkler. Dieselben Farben, Rot für den wichtigsten Knopf.</p>
-      <div class="handy"><div class="innen" data-v="a" data-f="j" data-k2 data-g data-i><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf J im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+      <div class="handy"><div class="innen" data-v="a" data-f="j" data-k2 data-g data-i data-blase><div class="status" aria-hidden="true"><span>9:41</span><span class="akku"></span></div><div class="screen" tabindex="0" role="region" aria-label="Entwurf J im Handy"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       <ul class="merkmale">
         <li><span>Basis</span><span>Alles wie I, Stück für Stück</span></li>
         <li><span>Dunkel</span><span>Dunkler Grund, Schrift in Creme. Termin, Benny, Menü und Fußzeile noch dunkler, wie die schwarzen Flächen in I</span></li>
@@ -1651,13 +1645,13 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
     <div class="pc-reihe" data-zeige="i">
       <section class="pc-fassung" data-v="i" aria-labelledby="pc-name-i">
         <h3 id="pc-name-i"><b>I</b><span class="name">Katalog 4 am PC<small>F mit Timons zweitem Feedback</small></span></h3>
-        <p class="pc-kurz">F mit Timons zweitem Feedback: oben Logo, Suche, „Sofa-Termin anfragen“ und Warenkorb. Die Kategorien auf der Startseite nur mit Namen. Nummer, WhatsApp und Sofa-Termin schweben in der runden Leiste aus F unten und tauchen beim Runterscrollen ab.</p>
-        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="i-pc" data-k2 data-g data-i data-blase><div class="screen" tabindex="0" role="region" aria-label="Entwurf I am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+        <p class="pc-kurz">F mit Timons zweitem Feedback: oben Logo, Suche, „Sofa-Termin anfragen“ und Warenkorb. Die Kategorien auf der Startseite nur mit Namen. Keine Leiste unten, die gibt es nur am Handy.</p>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="i-pc" data-k2 data-g data-i><div class="screen" tabindex="0" role="region" aria-label="Entwurf I am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       </section>
       <section class="pc-fassung" data-v="j" aria-labelledby="pc-name-j">
         <h3 id="pc-name-j"><b>J</b><span class="name">Katalog 4 Dunkel am PC<small>I in dunkel, gleiche Farben</small></span></h3>
         <p class="pc-kurz">Genau wie I am PC, nur dunkel. Dieselben Farben, Rot für den wichtigsten Knopf.</p>
-        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="j-pc" data-k2 data-g data-i data-blase><div class="screen" tabindex="0" role="region" aria-label="Entwurf J am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
+        <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="j-pc" data-k2 data-g data-i><div class="screen" tabindex="0" role="region" aria-label="Entwurf J am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       </section>
       <section class="pc-fassung" data-v="h" aria-labelledby="pc-name-h">
         <h3 id="pc-name-h"><b>H</b><span class="name">Katalog 2 Dunkel am PC<small>Simons Wunsch: F im Darkmode, alles eckig</small></span></h3>
@@ -1849,10 +1843,10 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   /* F Katalog 2 Plus ist E mit der Blase statt der Leiste unten. istE() gilt deshalb für E und F.
      H Katalog 2 Dunkel ist F im Darkmode mit eckiger Leiste: Es ändert nur Farben und Formen, istE() und istF() gelten auch für H */
   const istE = (v) => 'efhij'.includes(v[0]);
-  /* I Katalog 4 ist F mit Timons zweitem Feedback, J dasselbe dunkel. Die Blase gibt es dort nur am PC, deshalb gilt istF() für I und J nur am PC.
+  /* I Katalog 4 ist F mit Timons zweitem Feedback, J dasselbe dunkel. Die Blase gibt es dort nur am Handy (Simons Wunsch), deshalb gilt istF() für I und J nur am Handy.
      Suche und Menü nehmen sie von G: mitG() gilt für G, I und J */
   const istI = (v) => 'ij'.includes(v[0]);
-  const istF = (v) => 'fh'.includes(v[0]) || (istI(v) && v.endsWith('-pc'));
+  const istF = (v) => 'fh'.includes(v[0]) || (istI(v) && !v.endsWith('-pc'));
   const istG = (v) => v[0] === 'g';
   const mitG = (v) => 'gij'.includes(v[0]);
   const aSuchtext = (v) => (mitG(v) ? 'Marke, Modell oder Kategorie' : istE(v) ? 'Marke, Modell oder Baujahr' : 'Marke, Modell oder GC-Nummer');
@@ -1886,8 +1880,8 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
       ? '<button class="k-wort" data-geh="menue">Menü</button>'
       : `<button class="k-icon" data-geh="menue" aria-label="Menü öffnen">${ic('menue')}</button>`;
     const marke = `<button class="k-marke" data-geh="start" aria-label="Zur Startseite"><i class="s-punkt"></i>Benny's Guitar Corner</button>`;
-    /* I: „Termin“ steht im Kopf links neben Suche und Warenkorb, am PC als „Sofa-Termin anfragen“ direkt links neben dem Warenkorb (Timons Feedback) */
-    if (istI(v)) return `<header class="s-kopf">${aMarke()}<button class="a-pc-suche" data-geh="suche">${ic('suche')}<span>${aSuchtext(v)}</span></button><span class="k-rechts"><button class="s-knopf i-termin" data-geh="termin">${ic('sofa')}<span class="i-kurz">Termin</span><span class="i-lang">Sofa-Termin anfragen</span></button><button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}${menue}</span>${aPcNav(v)}</header>`;
+    /* I: am PC steht „Sofa-Termin anfragen“ direkt links neben dem Warenkorb (Timons Feedback). Am Handy ist der Kopf wie in F, der Termin steht dort in der Leiste unten */
+    if (istI(v)) return `<header class="s-kopf">${aMarke()}<button class="a-pc-suche" data-geh="suche">${ic('suche')}<span>${aSuchtext(v)}</span></button><span class="k-rechts">${amPC(v) ? `<button class="s-knopf i-termin" data-geh="termin">${ic('sofa')}Sofa-Termin anfragen</button>` : ''}<button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}${menue}</span>${aPcNav(v)}</header>`;
     if (fassung(v) === 'a') return `<header class="s-kopf">${aMarke()}<button class="a-pc-suche" data-geh="suche">${ic('suche')}<span>${aSuchtext(v)}</span></button><span class="k-rechts"><button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}${menue}<button class="s-knopf a-pc-termin" data-geh="termin">Sofa-Termin anfragen</button></span>${aPcNav(v)}</header>`;
     if (fassung(v) === 'd') return `<header class="s-kopf">${menue}${marke}${pcNav(v)}<span class="k-rechts"><button class="k-icon" data-geh="suche" aria-label="Suchen">${ic('suche')}</button>${korb}<button class="s-knopf d-pc-termin" data-geh="termin">Sofa-Termin anfragen</button></span></header>`;
     if (fassung(v) === 'b') return `<header class="s-kopf">${menue}${pcNav(v, MENUE.slice(0, 2), ' b-nav-l')}${marke}<span class="b-rechts">${pcNav(v, MENUE.slice(2), ' b-nav-r', 'Showroom')}${korb}</span></header>`;
