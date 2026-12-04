@@ -205,6 +205,11 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system
 .nebeneinander .fassung{width:calc(412px*var(--zoom));grid-template-areas:"handy" "titel" "kurz" "merkmale"}
 .nebeneinander .fassung>h2,.nebeneinander .fassung h2:where(:not([data-v=a] *)){margin-top:12px}
 .nebeneinander .kurz{min-height:4.6em}
+/* Am PC zuerst nur I und J (Simon, 03.12.2026). Der Knopf oben zeigt alle zehn */
+.alle-zeigen{display:none}
+.nebeneinander .alle-zeigen{display:inline-flex;align-items:center}
+.nebeneinander.nur-neu .reihe{grid-template-columns:repeat(2,auto)}
+.nebeneinander.nur-neu :is(.fassung,.pc-fassung):not([data-v=i],[data-v=j]){display:none}
 body:not(.nebeneinander) .reihe[data-zeige=a] .fassung:not([data-v=a]),body:not(.nebeneinander) .reihe[data-zeige=b] .fassung:not([data-v=b]),body:not(.nebeneinander) .reihe[data-zeige=c] .fassung:not([data-v=c]),body:not(.nebeneinander) .reihe[data-zeige=d] .fassung:not([data-v=d]),body:not(.nebeneinander) .reihe[data-zeige=e] .fassung:not([data-v=e]),body:not(.nebeneinander) .reihe[data-zeige=f] .fassung:not([data-v=f]),body:not(.nebeneinander) .reihe[data-zeige=g] .fassung:not([data-v=g]),body:not(.nebeneinander) .reihe[data-zeige=h] .fassung:not([data-v=h]),body:not(.nebeneinander) .reihe[data-zeige=i] .fassung:not([data-v=i]),body:not(.nebeneinander) .reihe[data-zeige=j] .fassung:not([data-v=j]){display:none}
 @media(min-width:900px){.kopf{grid-template-columns:minmax(0,auto) minmax(0,1fr)}}
 @media(min-width:760px){body:not(.nebeneinander) .fassung{grid-template-columns:auto minmax(0,380px);grid-template-areas:"handy titel" "handy kurz" "handy merkmale" "handy .";grid-template-rows:auto auto auto 1fr;column-gap:44px}body:not(.nebeneinander) .fassung>h2,body:not(.nebeneinander) .fassung h2:where(:not([data-v=a] *)){margin-top:10px}}
@@ -1484,7 +1489,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
 <div class="rahmen">
   <header class="kopf">
     <h1>Designvergleich Website</h1>
-    <p>Zehn Entwürfe für die Website, oben am Handy und weiter unten am PC. Alles lässt sich antippen. <b>Neu in allen: Bennys Wunsch, wann jemand im Showroom ist. Mit grünem Punkt auf der Startseite, bei „Showroom &amp; Termin“ und unten in der Fußzeile. Der Einstieg nach Preis ist von der Startseite weg.</b> Sag mir einfach einen Buchstaben.</p>
+    <p>Zehn Entwürfe für die Website, oben am Handy und weiter unten am PC. Alles lässt sich antippen. Am PC stehen zuerst nur I und J, „Alle zehn anzeigen“ zeigt den Rest. <b>Neu in allen: Bennys Wunsch, wann jemand im Showroom ist. Mit grünem Punkt auf der Startseite, bei „Showroom &amp; Termin“ und unten in der Fußzeile. Der Einstieg nach Preis ist von der Startseite weg.</b> Sag mir einfach einen Buchstaben.</p>
   </header>
 
   <div class="werkzeug">
@@ -1497,6 +1502,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
       <button type="button" data-alle="menue">Menü</button>
     </div>
     <label class="gleich"><input type="checkbox" id="gleich" checked> Alle gleich bedienen</label>
+    <div class="seiten alle-zeigen"><button type="button" data-alle-zeigen aria-pressed="false">Alle zehn anzeigen</button></div>
   </div>
 
   <div class="auswahl-zeile">
@@ -2685,6 +2691,16 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
   window.addEventListener('hashchange', () => zeige(location.hash.slice(1)));
   document.querySelector('[data-zum-pc]').addEventListener('click', () => document.getElementById('pc-titel').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   zeige(location.hash.slice(1));
+  /* Am PC zuerst nur I und J, der Knopf oben zeigt alle zehn und wieder nur I und J */
+  const alleKnopf = document.querySelector('[data-alle-zeigen]');
+  document.body.classList.add('nur-neu');
+  alleKnopf.addEventListener('click', () => {
+    const alle = document.body.classList.toggle('nur-neu') === false;
+    alleKnopf.textContent = alle ? 'Nur I und J anzeigen' : 'Alle zehn anzeigen';
+    alleKnopf.setAttribute('aria-pressed', String(alle));
+    passe();
+    passePC();
+  });
 
   const wurzel = document.documentElement;
   /* Das Handy ist immer 390 × 844 wie ein echtes (Format 19,5 : 9) und wird nur kleiner gezeigt, bis es ganz auf den Bildschirm passt */
@@ -2692,7 +2708,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const setze = (z) => wurzel.style.setProperty('--zoom', String(z));
     const koerper = document.body;
     /* Vier Handys je Reihe, E, F, G und H stehen in der zweiten, I und J in der dritten */
-    const n = 4;
+    const n = koerper.classList.contains('nur-neu') ? 2 : 4;
     if (innerWidth < 600) { koerper.classList.remove('nebeneinander'); setze(1); return; }
     koerper.classList.add('nebeneinander');
     setze(1);
@@ -2700,7 +2716,7 @@ const mitBildern = (html) => html.replace(/bilder\/([\w-]+\.jpg)/g, (m, n) => BI
     const zoomBreite = (reihe.clientWidth - (n - 1) * luecke) / (n * 412);
     const neben = innerWidth >= 1100 && zoomBreite >= 0.6;
     koerper.classList.toggle('nebeneinander', neben);
-    const handy = document.querySelector(neben ? '.handy' : `.fassung[data-v="${reihe.dataset.zeige}"] .handy`);
+    const handy = document.querySelector(neben ? (n === 2 ? '.fassung[data-v="i"] .handy' : '.handy') : `.fassung[data-v="${reihe.dataset.zeige}"] .handy`);
     const oben = handy.getBoundingClientRect().top + scrollY;
     const zoom = Math.max(0.6, Math.min(1, (innerHeight - oben - 20) / 866, neben ? zoomBreite : 1));
     setze(zoom.toFixed(3));
