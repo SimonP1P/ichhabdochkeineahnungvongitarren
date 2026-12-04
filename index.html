@@ -738,9 +738,7 @@ svg.i{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-
 [data-i] .e-preise button{min-height:58px;align-content:center}
 [data-i] .e-wahl.vier{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 [data-i] .e-wahl.vier .chip{padding:0 2px!important;font-size:13px!important}
-/* Die Blase unten bleibt halbrund wie in F, die Knöpfe darin eckig. Mehr Rand links und rechts, damit die eckigen Knöpfe nicht über die Rundung ragen */
-[data-i] .f-blase button{border-radius:0}
-[data-i][data-blase] .f-blase{padding:6px 18px}
+/* Die Leiste unten am PC ist genau wie in F: halbrund, die Knöpfe darin auch rund. Alle anderen Knöpfe bleiben eckig */
 
 /* J Katalog 4 Dunkel: I im Darkmode, sonst alles gleich, auch die Farben: Rot für den wichtigsten Knopf und den Ankauf.
    Dunkler Grund, Schrift in Creme. Was in I schwarz ist (Termin, Benny, Menü, Fuß), ist hier noch dunkler.
@@ -1628,8 +1626,8 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
         <li><span>Suche</span><span>Wie G: Suchfeld auf der Gitarrenwand, Kategorien in der Suche, Enter zeigt alles auf der Wand</span></li>
         <li><span>Menü</span><span>Wie G: die Kategorien klappen mit + auf und wieder zu</span></li>
         <li><span>Termin</span><span>Am Handy zuerst das Formular, das Foto unten beim Showroom. Die Uhrzeit in einer Reihe wie in G</span></li>
-        <li><span>Am PC</span><span>„Sofa-Termin anfragen“ links neben dem Warenkorb. Die Leiste unten bleibt halbrund wie in F und taucht beim Runterscrollen ab</span></li>
-        <li><span>Knöpfe</span><span>Alle eckig, auch in der halbrunden Leiste am PC</span></li>
+        <li><span>Am PC</span><span>„Sofa-Termin anfragen“ links neben dem Warenkorb. Die Leiste unten bleibt genau wie in F, rund mit runden Knöpfen, und taucht beim Runterscrollen ab</span></li>
+        <li><span>Knöpfe</span><span>Alle eckig, nur die Leiste unten am PC ist rund wie in F</span></li>
       </ul>
     </section>
 
@@ -1653,7 +1651,7 @@ body:not(.nebeneinander) .pc-reihe[data-zeige=a] .pc-fassung:not([data-v=a]),bod
     <div class="pc-reihe" data-zeige="i">
       <section class="pc-fassung" data-v="i" aria-labelledby="pc-name-i">
         <h3 id="pc-name-i"><b>I</b><span class="name">Katalog 4 am PC<small>F mit Timons zweitem Feedback</small></span></h3>
-        <p class="pc-kurz">F mit Timons zweitem Feedback: oben Logo, Suche, „Sofa-Termin anfragen“ und Warenkorb. Die Kategorien auf der Startseite nur mit Namen. Nummer, WhatsApp und Sofa-Termin schweben in einer halbrunden Leiste unten, mit eckigen Knöpfen, und tauchen beim Runterscrollen ab.</p>
+        <p class="pc-kurz">F mit Timons zweitem Feedback: oben Logo, Suche, „Sofa-Termin anfragen“ und Warenkorb. Die Kategorien auf der Startseite nur mit Namen. Nummer, WhatsApp und Sofa-Termin schweben in der runden Leiste aus F unten und tauchen beim Runterscrollen ab.</p>
         <div class="browser"><div class="b-leiste" aria-hidden="true"><span class="b-punkte"><i></i><i></i><i></i></span><span class="b-adresse">guitar-corner.com</span></div><div class="innen" data-v="a" data-f="i-pc" data-k2 data-g data-i data-blase><div class="screen" tabindex="0" role="region" aria-label="Entwurf I am PC"></div><div class="ebene"></div><div class="toast" role="status"></div></div></div>
       </section>
       <section class="pc-fassung" data-v="j" aria-labelledby="pc-name-j">
